@@ -27,14 +27,11 @@ export const appUrl = process.env.NEXT_PUBLIC_APP_URL || '/app';
 export const showPlaceholders = process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === 'true';
 
 /**
- * Launch mode (decision 29 Sep 2026).
- * - "waitlist" (default): every main CTA reads "Get early access" and opens
- *   /signup; "Book a demo" opens /signup too (/waitlist was removed 11 Nov 2026).
- * - "live": CTAs follow the spec ("Get your free Brain Scan" → /brain-scan, /demo).
+ * The Shopify App Store listing (live since 24 Nov 2026). Every install button
+ * opens it: merchants install, start on Free and choose a paid plan inside the
+ * app, where Shopify bills them. There is no other way to sign up or pay.
  */
-export const launchMode: 'waitlist' | 'live' = process.env.NEXT_PUBLIC_LAUNCH_MODE === 'live' ? 'live' : 'waitlist';
-
-export const isWaitlist = launchMode === 'waitlist';
+export const appStoreUrl = 'https://apps.shopify.com/mindx-brain';
 
 /** Cloudflare Turnstile site key; the widget only renders when this is set. */
 export const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '';

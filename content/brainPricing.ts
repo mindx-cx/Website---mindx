@@ -1,3 +1,4 @@
+import { appStoreUrl } from '@/lib/config';
 import { ctas } from './site';
 // Pricing, 30 Oct 2026 (owner's plans, while MindX AI is in testing): Free, Pro, Max and Ultra,
 // the same plans and credits as the app's Billing page. One answered question is one credit; every
@@ -31,7 +32,7 @@ export const plans: readonly Plan[] = [
     price: '$0',
     cadence: 'per month',
     for: 'For trying MindX on your own store.',
-    cta: ctas.brainScan,
+    cta: ctas.install,
     featured: false,
     note: 'No credit card.',
     includes: [
@@ -47,8 +48,9 @@ export const plans: readonly Plan[] = [
     price: '$10',
     cadence: 'per month',
     for: 'For stores that check in every day.',
-    cta: { label: 'Start with Pro', href: '/signup?plan=pro' },
+    cta: { label: 'Start with Pro', href: appStoreUrl },
     featured: true,
+    note: 'Install free, then pick Pro in Billing.',
     includes: [
       '1,000 credits each month',
       'Everything in Free',
@@ -62,8 +64,9 @@ export const plans: readonly Plan[] = [
     price: '$50',
     cadence: 'per month',
     for: 'For busy stores with many questions.',
-    cta: { label: 'Start with Max', href: '/signup?plan=max' },
+    cta: { label: 'Start with Max', href: appStoreUrl },
     featured: false,
+    note: 'Install free, then pick Max in Billing.',
     includes: [
       '5,000 credits each month',
       'Everything in Pro',
@@ -77,8 +80,9 @@ export const plans: readonly Plan[] = [
     price: '$100',
     cadence: 'per month',
     for: 'For the busiest stores.',
-    cta: { label: 'Start with Ultra', href: '/signup?plan=ultra' },
+    cta: { label: 'Start with Ultra', href: appStoreUrl },
     featured: false,
+    note: 'Install free, then pick Ultra in Billing.',
     includes: [
       '10,000 credits each month',
       'Everything in Max',
@@ -99,7 +103,7 @@ export const brainPricingFaq = [
   {
     id: 'credits-run-out',
     q: 'What happens when I run out of credits?',
-    a: 'MindX stops and tells you. It never quietly bills you for more. Buy extra credits, move up a plan, or wait for your credits to renew next month.',
+    a: 'MindX stops and tells you. It never quietly bills you for more. Move up a plan, buy extra credits on a paid plan, or wait for your credits to renew next month.',
   },
   {
     id: 'seats',

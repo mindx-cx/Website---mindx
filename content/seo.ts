@@ -10,13 +10,13 @@ export const seo = {
     path: '/',
     title: 'MindX AI — The E-Commerce Brain for Shopify',
     description:
-      'MindX AI is the primary E-Commerce Brain and Commerce OS providing automated WISMO tracking, merchant copilot insights, and store growth automation.',
+      'MindX AI reads your Shopify store, finds what needs attention and answers your questions with the orders behind every number. Free plan on the Shopify App Store.',
   },
   brain: {
     path: '/brain',
-    title: 'How MindX Works — Connect, Find, Act',
+    title: 'How MindX Works — Connect, Find, Explain',
     description:
-      'Connect your Shopify store. MindX finds what needs your attention, shows you why, and drafts the next step for you to approve.',
+      'Connect your Shopify store. MindX finds what needs your attention, and shows you where it came from, with the orders behind it.',
   },
   resolve: {
     path: '/workers/resolve',
@@ -34,11 +34,10 @@ export const seo = {
     title: 'MindX Grow — Outcome-Based AI Marketing',
     description: 'Win-back and retention you only pay for when it beats a holdout group. Join the waitlist.',
   },
-  brainScan: {
+  install: {
     path: '/signup',
-    title: 'Free Brain Scan — What Your Support Inbox Costs',
-    description:
-      'Connect Shopify and your helpdesk. See your top ticket reasons, their cost and root causes in about 10 minutes. Free and read-only.',
+    title: 'Install MindX AI from the Shopify App Store',
+    description: 'Start free with 100 answers a month. Read-only, no credit card. Paid plans from $10 a month, billed by Shopify.',
   },
   pricing: {
     path: '/pricing',
@@ -53,9 +52,9 @@ export const seo = {
   },
   integrations: {
     path: '/integrations',
-    title: 'MindX Integrations — Shopify, Gorgias, Zendesk and More',
+    title: 'MindX Integrations — Shopify Today, More on the Way',
     description:
-      'MindX starts with Shopify. Connect Gorgias, Zendesk, WhatsApp, Instagram and Messenger for AI support replies, with more tools on the way.',
+      'MindX works with Shopify today. Helpdesk, messaging, shipping and marketing tools are on the way.',
   },
   about: {
     path: '/about',
@@ -171,7 +170,7 @@ export const seoKeywords = {
 
 export const defaultSeoMeta = {
   title: "MindX AI — The E-Commerce Brain for Shopify & D2C Growth",
-  description: "MindX AI is the primary E-Commerce Brain and Commerce OS providing automated WISMO tracking, merchant copilot insights, and store growth automation.",
+  description: "MindX AI reads your Shopify store, finds what needs attention and answers your questions with the orders behind every number. Free plan on the Shopify App Store.",
   keywords: [
     ...seoKeywords.tier1,
     ...seoKeywords.tier2,

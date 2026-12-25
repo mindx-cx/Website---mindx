@@ -4,7 +4,8 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { disableAnalytics, initAnalytics, track } from '@/lib/analytics';
 import { CONSENT_EVENT, type Consent } from '@/lib/consent';
-import { readAttribution } from '@/lib/utm';
+import { appStoreUrl } from '@/lib/config';
+import { readAttribution, withCampaign } from '@/lib/utm';
 
 /** Where on the page a CTA sits (A10 position property). */
 function position(el: Element): string {
@@ -15,10 +16,21 @@ function position(el: Element): string {
   return 'section';
 }
 
+function trackPageView(): void {
+  const { utmSource, utmMedium, utmCampaign } = readAttribution();
+  track('page_view', {
+    path: window.location.pathname,
+    referrer: document.referrer || undefined,
+    utm_source: utmSource,
+    utm_medium: utmMedium,
+    utm_campaign: utmCampaign,
+  });
+}
+
 /**
  * Wires analytics events (A10) without touching every component: page views
  * on route change, CTA clicks and FAQ opens through document listeners.
- * Everything no-ops until consent is "all" and a PostHog key is set.
+ * Everything no-ops until consent is "all" and an analytics id is set.
  */
 export function AnalyticsProvider() {
   const pathname = usePathname();
@@ -27,22 +39,17 @@ export function AnalyticsProvider() {
     initAnalytics();
     const onConsent = (e: Event) => {
       const consent = (e as CustomEvent<Consent>).detail;
-      if (consent === 'all') initAnalytics();
-      else disableAnalytics();
+      if (consent === 'all') {
+        initAnalytics();
+        trackPageView(); // the page they accepted on; its view was not counted before consent
+      } else disableAnalytics();
     };
     window.addEventListener(CONSENT_EVENT, onConsent);
     return () => window.removeEventListener(CONSENT_EVENT, onConsent);
   }, []);
 
   useEffect(() => {
-    const { utmSource, utmMedium, utmCampaign } = readAttribution();
-    track('page_view', {
-      path: pathname,
-      referrer: document.referrer || undefined,
-      utm_source: utmSource,
-      utm_medium: utmMedium,
-      utm_campaign: utmCampaign,
-    });
+    trackPageView();
   }, [pathname]);
 
   useEffect(() => {
@@ -51,8 +58,10 @@ export function AnalyticsProvider() {
       if (!link) return;
       const href = link.getAttribute('href') ?? '';
       const props = { page: window.location.pathname, position: position(link) };
-      if (href.startsWith('/waitlist?intent=demo')) track('cta_demo_click', props);
-      else if (href.startsWith('/waitlist') || href.startsWith('/signup')) track('cta_brain_scan_click', props);
+      if (href.startsWith(appStoreUrl)) {
+        link.setAttribute('href', withCampaign(appStoreUrl));
+        track('install_click', props);
+      } else if (href.endsWith('#demo')) track('cta_demo_click', props);
     };
     // "toggle" doesn't bubble, so listen in the capture phase.
     const onToggle = (e: Event) => {

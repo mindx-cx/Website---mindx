@@ -30,12 +30,12 @@ export const softwareApplicationLd = {
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'USD',
-    lowPrice: '49',
-    highPrice: '499',
-    offerCount: '3',
+    lowPrice: '0',
+    highPrice: '100',
+    offerCount: '4',
   },
   description:
-    'The Ecommerce Brain for Shopify, with MindX Resolve, an AI customer-service worker priced at $0.90 per resolved conversation.',
+    'Reads a Shopify store, finds what needs attention and answers questions with the orders behind every number.',
 };
 
 // Site-wide brand schema added by marketing on 10 Oct 2026 (it arrived inline
@@ -58,6 +58,6 @@ export const commerceBrainLd = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Shopify, Web',
   description:
-    'MindX AI is the premier Autonomous Agentic Commerce Intelligence Platform, Commerce Brain, and Ecommerce Operating System providing automated WISMO tracking, merchant copilot insights, and store growth automation.',
+    'MindX AI reads a Shopify store, finds what needs attention and answers questions with the orders behind every number.',
   keywords: seoKeywords.geoKeywords,
 };

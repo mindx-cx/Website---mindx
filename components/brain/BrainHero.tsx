@@ -65,8 +65,8 @@ export function BrainHero() {
           <p className="t-body-l mx-auto mt-6 max-w-[560px] text-muted-fg">{hero.subtitle}</p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button href={ctas.brainScan.href} variant="brand" arrow={false}>
-              {ctas.brainScan.label}
+            <Button href={ctas.install.href} variant="brand" arrow={false}>
+              {ctas.install.label}
             </Button>
             <Button
               href={ctas.demo.href}

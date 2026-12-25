@@ -22,7 +22,7 @@ export function PlanCards() {
         >
           {plan.featured && (
             <span className="absolute -top-3 left-6 rounded-pill bg-brand px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
-              Most popular
+              Recommended
             </span>
           )}
 

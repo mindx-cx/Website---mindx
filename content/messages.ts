@@ -7,7 +7,7 @@ export const messages = {
   shopifyConnectFailed:
     "We couldn't connect to your store. Check you're a store owner or staff with app permissions, then try again.",
   scanSlow: "Big stores take a little longer. We'll email your report when it's ready.",
-  serverError: "Something went wrong on our side. We've been alerted and will email you within a day.",
+  serverError: "That didn't go through. Please try again, or email support@themindx.ai.",
   rateLimited: 'Too many tries. Please wait a minute and try again.',
   waitlistSuccess: "You're on the list. We'll be in touch.",
   demoSuccess: 'Booked! Check your inbox for the calendar invite.',

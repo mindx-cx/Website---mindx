@@ -24,7 +24,6 @@ export function IntegrationLogo({ item, size = 40 }: { item: Integration; size?:
 
 const pillTone: Record<Level, string> = {
   brain: 'bg-signal-live/10 text-signal-live',
-  support: 'bg-brand/10 text-brand',
   soon: 'bg-surface text-muted-fg',
 };
 
@@ -57,11 +56,11 @@ export function IntegrationCard({ item, large = false }: { item: Integration; la
         </p>
       )}
       <a
-        href={ctas.brainScan.href}
+        href={ctas.install.href}
         className="mt-5 inline-flex h-10 w-full items-center justify-center rounded-ctl bg-surface text-[14px] font-medium text-fg transition-colors hover:bg-muted-bg"
       >
         {cardLabels.connect}
-        <span className="sr-only"> {item.name}</span>
+        <span className="sr-only"> MindX from the Shopify App Store</span>
       </a>
     </li>
   );

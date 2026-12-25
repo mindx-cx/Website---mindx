@@ -7,7 +7,6 @@ import { AttributionCapture } from '@/components/layout/AttributionCapture';
 import { CookieBanner } from '@/components/layout/CookieBanner';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
-import { HideOn } from '@/components/layout/HideOn';
 import { RevealObserver } from '@/components/layout/RevealObserver';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { defaultSeoMeta, pageMetadata, seo } from '@/content/seo';
@@ -66,14 +65,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <JsonLd data={organizationLd} />
         <JsonLd data={commerceBrainLd} />
-        {/* /beta (the ad landing page) brings its own simple header and footer. */}
-        <HideOn paths={['/beta']}>
-          <Header />
-        </HideOn>
+        <Header />
         <main id="main">{children}</main>
-        <HideOn paths={['/beta']}>
-          <Footer />
-        </HideOn>
+        <Footer />
         <CookieBanner />
         <RevealObserver />
         <AttributionCapture />

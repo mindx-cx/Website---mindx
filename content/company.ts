@@ -16,7 +16,7 @@ export const about = {
   letter: [
     {
       q: 'What is MindX?',
-      a: "One brain for your whole store. It reads Shopify, your helpdesk and the other tools you already use, and tells you in plain English what's going on: which product is slipping, which orders are running late, which good customer has gone quiet. Then it suggests what to do. Nothing happens until you approve it.",
+      a: "One brain for your whole store. It reads your Shopify store, with more of your tools to come, and tells you in plain English what's going on: which product is slipping, which orders are waiting to ship, where a drop in sales came from. It is read-only, and what to do next is always your decision.",
     },
     {
       q: 'Why does it exist?',
@@ -28,7 +28,7 @@ export const about = {
     },
   ],
   closing:
-    "We're building MindX with a small group of merchants right now. If that sounds like you, start with a free Brain Scan. We read every signup.",
+    "MindX is in the Shopify App Store now. If that sounds like you, install it and start on the Free plan.",
   signOff: 'Onward,',
   contactEmail: 'founders@themindx.com',
   foundersTitle: 'The founders',
@@ -56,7 +56,7 @@ export const about = {
     'The best AI disappears into the workflow.',
   ],
   ctaHeading: 'See what MindX finds in your store.',
-  ctaBody: 'Start with a free Brain Scan. Read-only, and no credit card.',
+  ctaBody: 'Install from the Shopify App Store and start on the Free plan. Read-only, and no credit card.',
 } as const;
 
 export const designPartners = {

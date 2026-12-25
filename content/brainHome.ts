@@ -28,14 +28,12 @@ export const brainHero = {
   ],
 } as const;
 
-// CHANGED 3 Oct 2026: honest about what connects today, matching the
-// Integrations page (the Brain reads Shopify; support channels are beta).
+// What connects today. CHANGED 25 Dec 2026: the App Store app reads Shopify
+// only, so the support channels are no longer shown as available.
 export const integrationStrip = {
-  label: 'Starts with Shopify',
+  label: 'Works with',
   live: 'Shopify',
   liveTag: 'Live',
-  beta: ['Gorgias', 'Zendesk', 'WhatsApp', 'Instagram', 'Messenger'],
-  betaTag: 'Beta: AI replies',
   more: { label: 'More on the way', href: '/integrations' },
 } as const;
 
@@ -47,24 +45,24 @@ export const buildsItself = {
     'Which products have gone quiet in the last 30 days?',
     'How many orders are still waiting to ship?',
     'What is coming back, and why?',
-    'Which repeat customers have stopped buying?',
+    'Which products were refunded most last month?',
   ],
 } as const;
 
-export const draftSection = {
-  title: 'You approve every message.',
-  body: 'MindX writes the message, names who it goes to and shows you the evidence. You approve it, edit it, or throw it away. It never acts on your store behind your back.',
-  draft: {
-    to: '47 customers with orders over 5 days old',
-    subject: 'A quick update on your order',
-    lines: [
-      'Hi {{first_name}},',
-      'Your order is taking longer than it should, and that is on us. It is packed and leaves our warehouse this week.',
-      'If you would rather not wait, reply to this email and we will refund you in full today.',
-    ],
-    primary: 'Send to 47 customers',
-    secondary: 'Edit',
-  },
+// CHANGED 25 Dec 2026: replaces "You approve every message". The app is
+// read-only and does not write or send messages, so the page shows what it
+// does do: the working behind each number.
+export const evidenceSection = {
+  title: 'Every number shows its working.',
+  body: 'Open any answer to see the period it covers, how it was worked out and the orders behind it. MindX is read-only: it never changes your store and never messages your customers.',
+  question: 'What were my net sales last week?',
+  answer: 'Net sales were $18,420, from 214 orders.',
+  rows: [
+    { label: 'Period', value: 'Monday to Sunday, in your store\u2019s time zone' },
+    { label: 'Formula', value: 'Gross sales, less discounts and returns' },
+    { label: 'Orders used', value: '214' },
+  ],
+  note: 'Illustrative. Sample data, not your store\u2019s data.',
 } as const;
 
 export const knowsYourStore = {
@@ -73,17 +71,17 @@ export const knowsYourStore = {
   title: 'ChatGPT knows ecommerce. MindX knows your store.',
   lead: 'ChatGPT knows ecommerce.',
   brand: 'MindX knows your store.',
-  body: 'A general model can tell you what a good return rate looks like. MindX can tell you yours, which SKU is driving it, and which customers it cost you — because every number it gives you is computed from your data, not guessed.',
+  body: 'A general model can tell you what a good return rate looks like. MindX can tell you yours, and which product is driving it — because every number it gives you is computed from your data, not guessed.',
 } as const;
 
 // Replaces the four text steps (Find. Understand. Decide. Act.), which
 // repeated the How it works page; this points there instead (3 Oct 2026).
 export const howTeaser = {
-  title: 'From a connected store to a fix you approve.',
+  title: 'From a connected store to a clear answer.',
   steps: [
-    { title: 'Connect', body: 'Shopify, in one click. Read-only to start.' },
+    { title: 'Connect', body: 'Install from the Shopify App Store. Read-only.' },
     { title: 'Find', body: 'MindX surfaces what needs your attention.' },
-    { title: 'Act', body: 'See why it matters, then approve the fix.' },
+    { title: 'Explain', body: 'See where the change came from, with the orders behind it.' },
   ],
   link: { label: 'See how it works', href: '/brain' },
 } as const;
@@ -99,17 +97,17 @@ export const brainFaq = [
   {
     id: 'cost',
     q: 'What does it cost?',
-    a: 'There is a free plan with 100 credits a month and no card; one answered question is one credit. Pro is $10 a month for 1,000 credits, Max $50 for 5,000 and Ultra $100 for 10,000. Every plan has every feature; you pay for the answers you use, not for seats.',
+    a: 'There is a free plan with 100 credits a month and no card to enter; one answered question is one credit. Pro is $10 a month for 1,000 credits, Max $50 for 5,000 and Ultra $100 for 10,000. Every plan has every feature; you pay for the answers you use, not for seats.',
   },
   {
     id: 'data',
     q: 'What data does it read?',
-    a: 'Only what you connect, and only the read scopes needed to answer. On Shopify that is orders, products and customers. It does not write to your store unless you approve a specific action, one at a time.',
+    a: 'Only what you connect, and only the read scopes needed to answer. On Shopify that is orders, products and customers. It is read-only: it never changes your store.',
   },
   {
     id: 'replace-apps',
     q: 'Do I need to replace the apps I already use?',
-    a: 'No. MindX starts with Shopify, and your helpdesk, email tool and shipping app carry on exactly as they are. Support channels connect today for AI replies, and the Brain will read more of your tools as those connections arrive.',
+    a: 'No. MindX starts with Shopify, and your helpdesk, email tool and shipping app carry on exactly as they are. MindX will read more of your tools as those connections arrive.',
   },
 ] as const;
 
