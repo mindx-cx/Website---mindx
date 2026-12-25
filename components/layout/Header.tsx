@@ -45,8 +45,8 @@ export function Header() {
           <a href={ctas.login.href} className={navLinkClass}>
             Sign in
           </a>
-          <Button href={ctas.brainScan.href} variant="nav" arrow={false}>
-            {ctas.brainScan.label}
+          <Button href={ctas.install.href} variant="nav" arrow={false}>
+            {ctas.install.label}
           </Button>
         </div>
 

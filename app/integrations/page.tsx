@@ -27,9 +27,8 @@ function LevelHeader({ level }: { level: Level }) {
   );
 }
 
-// Integrations (B8). CHANGED 3 Oct 2026 (Rajesh): three honest levels from an
-// audit of the AWS product -- the Brain reads it (Shopify), AI support replies
-// (beta), and on the way -- in place of one 42-card directory where 8 were
+// Integrations (B8). CHANGED 3 Oct 2026 (Rajesh): honest levels from an
+// audit of the product -- the Brain reads it (Shopify), and on the way -- in place of one 42-card directory where 8 were
 // marked live. Light cream page like Home.
 export default function IntegrationsPage() {
   const [shopify] = byLevel('brain');
@@ -42,7 +41,7 @@ export default function IntegrationsPage() {
         eyebrow={integrationsHero.eyebrow}
         title={integrationsHero.title}
         subtitle={integrationsHero.subtitle}
-        primaryCta={ctas.brainScan}
+        primaryCta={ctas.install}
         secondaryCta={integrationsHero.secondaryCta}
       />
 
@@ -54,16 +53,6 @@ export default function IntegrationsPage() {
             <IntegrationCard item={shopify} large />
           </ul>
         </div>
-      </Section>
-
-      {/* Level 2: AI support replies (beta) */}
-      <Section theme="cream2" className="border-t border-line">
-        <LevelHeader level="support" />
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {byLevel('support').map((item) => (
-            <IntegrationCard key={item.name} item={item} />
-          ))}
-        </ul>
       </Section>
 
       {/* How to start */}
@@ -83,7 +72,7 @@ export default function IntegrationsPage() {
         <p className="mt-8 text-small text-muted-fg">{integrationsTrust}</p>
       </Section>
 
-      {/* Level 3: on the way, and the request form */}
+      {/* Level 2: on the way, and the request form */}
       <Section theme="cream2" className="border-t border-line">
         <LevelHeader level="soon" />
         <div className="mt-10">

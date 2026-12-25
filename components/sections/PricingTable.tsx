@@ -45,7 +45,7 @@ export function PricingTable() {
           const popular = 'popular' in plan && plan.popular;
           const price =
             plan.monthly === null ? null : annual ? Math.round(plan.monthly * (1 - ANNUAL_DISCOUNT)) : plan.monthly;
-          const href = plan.monthly === null ? ctas.demo.href : ctas.brainScan.href;
+          const href = plan.monthly === null ? ctas.demo.href : ctas.install.href;
           return (
             <li
               key={plan.id}

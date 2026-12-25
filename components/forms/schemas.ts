@@ -65,13 +65,6 @@ const common = { turnstileToken: z.string().max(4096).optional(), website: z.str
 /** POST /api/lead: Brain Scan pre-capture, demo request, design-partner application (A9, C8). */
 export const leadSchema = z.discriminatedUnion('type', [
   z.object({
-    type: z.literal('brain_scan'),
-    email,
-    shopDomain: z.string().min(1, 'required').pipe(shopDomain),
-    helpdesk: helpdesk.optional(),
-    ...common,
-  }),
-  z.object({
     type: z.literal('demo'),
     name: requiredText(120),
     email,

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { BrainHero } from '@/components/brain/BrainHero';
 import { BuildsItself } from '@/components/brain/BuildsItself';
-import { DraftCard } from '@/components/brain/DraftCard';
+import { EvidenceCard } from '@/components/brain/EvidenceCard';
 import { IntegrationStrip } from '@/components/brain/IntegrationStrip';
 import { KnowsYourStore } from '@/components/brain/KnowsYourStore';
 import { ProblemCards } from '@/components/brain/ProblemCards';
@@ -15,8 +15,8 @@ import { brainExplanation, homeCta } from '@/content/home';
  * Home, prototype v3 (2 Oct 2026).
  *
  * The order is the argument: show the brain, say what it is for, show it
- * finding something on its own, point to how it works, show the merchant
- * still holding the pen, then answer the objections.
+ * finding something on its own, point to how it works, show the
+ * working behind a number, then answer the objections.
  *
  * CHANGED 3 Oct 2026: sections alternate cream and cream-2 so the page has a
  * rhythm instead of one flat colour, and a short "See how it works" teaser
@@ -58,7 +58,7 @@ export default function HomePage() {
       </Section>
 
       <BuildsItself theme="cream2" />
-      <DraftCard />
+      <EvidenceCard />
 
       <Section theme="cream2" id="faq" className="border-y border-line" reveal>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">

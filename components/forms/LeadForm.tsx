@@ -8,12 +8,12 @@ import { fieldLabels as L, leadForms } from '@/content/forms';
 import { messages, type MessageKey } from '@/content/messages';
 import { helpdeskOptions, ordersOptions } from '@/content/waitlist';
 import { track } from '@/lib/analytics';
-import { appUrl, isWaitlist } from '@/lib/config';
 import { splitName, submitGoogleForm } from '@/lib/googleForms';
+import { campaignNote } from '@/lib/utm';
 import { Field, Honeypot, SelectInput, TextArea, TextInput } from './fields';
 import { resetTurnstile, Turnstile } from './Turnstile';
 
-type LeadType = 'brain_scan' | 'demo' | 'design_partner';
+type LeadType = 'demo' | 'design_partner';
 type Values = Record<'name' | 'email' | 'shopDomain' | 'ordersPerMonth' | 'conversationsPerMonth' | 'helpdesk' | 'topProblem', string>;
 
 const empty: Values = { name: '', email: '', shopDomain: '', ordersPerMonth: '', conversationsPerMonth: '', helpdesk: '', topProblem: '' };
@@ -21,7 +21,7 @@ const empty: Values = { name: '', email: '', shopDomain: '', ordersPerMonth: '',
 const calLink = process.env.NEXT_PUBLIC_CAL_LINK;
 
 /**
- * LeadForm (A7, A9): Brain Scan pre-capture, demo request or design-partner
+ * LeadForm (A7, A9): demo request or design-partner
  * application. Validates with the same Zod schema as POST /api/lead; the
  * success state replaces the form.
  */
@@ -35,22 +35,17 @@ export function LeadForm({ type }: { type: LeadType }) {
 
   const set = (key: keyof Values) => (e: { target: { value: string } }) => setValues((v) => ({ ...v, [key]: e.target.value }));
   const has = {
-    name: type !== 'brain_scan',
-    orders: type !== 'brain_scan',
     conversations: type === 'design_partner',
     topProblem: type === 'design_partner',
-    // CHANGED 3 Oct 2026 (Rajesh): the Brain Scan form asks for email and
-    // store URL only.
-    helpdesk: type !== 'brain_scan',
   };
 
   function payload() {
     const base: Record<string, unknown> = { type, email: values.email, shopDomain: values.shopDomain };
-    if (has.name) base.name = values.name;
-    if (has.orders) base.ordersPerMonth = values.ordersPerMonth || undefined;
+    base.name = values.name;
+    base.ordersPerMonth = values.ordersPerMonth || undefined;
     if (has.conversations) base.conversationsPerMonth = values.conversationsPerMonth || undefined;
     if (has.topProblem) base.topProblem = values.topProblem;
-    if (has.helpdesk) base.helpdesk = values.helpdesk || undefined;
+    base.helpdesk = values.helpdesk || undefined;
     return base;
   }
 
@@ -78,23 +73,19 @@ export function LeadForm({ type }: { type: LeadType }) {
       // difference between a real submission and a rejected one.
       if (!honeypot) {
         const { name, ...lead } = data as Record<string, string | undefined>;
-        // Brain Scan leads go to the Waitlist form, which has email and store
-        // URL questions. They used to go to the Design Partner form, which
-        // has no email question unless an env setting adds one.
-        await submitGoogleForm(type === 'brain_scan' ? 'waitlist' : 'designPartner', { ...lead, ...splitName(name) });
-      }
-
-      if (type === 'brain_scan') {
-        track('brain_scan_form_submit', { mode: isWaitlist ? 'waitlist' : 'live' });
-        // CHANGED 3 Oct 2026. It used to go to /app/install?shop=..., a page
-        // the product doesn't have. Waitlist mode (Shopify app not approved
-        // yet): confirm and stop. Live mode: on to the product's sign-up;
-        // connecting Shopify happens in its onboarding.
-        if (!isWaitlist) {
-          window.location.assign(`${appUrl}/signup`);
-          return;
+        // Demo requests go to the Waitlist form: it has the Email and "Try a
+        // Demo?" questions, and the Design Partner form has no Email question,
+        // so a request sent there could not be answered. The ad campaign goes
+        // in the form's text question, as there is no question for it.
+        if (type === 'demo') {
+          const helpdesk = [lead.helpdesk, campaignNote('Demo request')].filter(Boolean).join(' · ');
+          await submitGoogleForm('waitlist', { ...lead, ...splitName(name), helpdesk, wantsDemo: true });
+        } else {
+          await submitGoogleForm('designPartner', { ...lead, ...splitName(name) });
         }
       }
+
+      if (type === 'demo') track('demo_request');
       if (type === 'design_partner') {
         track('design_partner_apply', {
           orders_per_month: values.ordersPerMonth,
@@ -122,17 +113,14 @@ export function LeadForm({ type }: { type: LeadType }) {
       }
       return <Success text={leadForms.demo.noCalendar} />;
     }
-    if (type === 'brain_scan') return <Success text={leadForms.brain_scan.success} />;
     return <Success text={leadForms.design_partner.success} />;
   }
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="relative space-y-4 text-left">
-      {has.name && (
-        <Field id={`${id}-name`} label={L.name} error={errors.name}>
+      <Field id={`${id}-name`} label={L.name} error={errors.name}>
           <TextInput id={`${id}-name`} type="text" autoComplete="name" value={values.name} onChange={set('name')} error={errors.name} />
-        </Field>
-      )}
+      </Field>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id={`${id}-email`} label={L.email} error={errors.email}>
           <TextInput
@@ -159,8 +147,7 @@ export function LeadForm({ type }: { type: LeadType }) {
         </Field>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        {has.orders && (
-          <Field id={`${id}-orders`} label={L.orders} error={errors.ordersPerMonth}>
+        <Field id={`${id}-orders`} label={L.orders} error={errors.ordersPerMonth}>
             <SelectInput
               id={`${id}-orders`}
               options={ordersOptions}
@@ -169,8 +156,7 @@ export function LeadForm({ type }: { type: LeadType }) {
               onChange={set('ordersPerMonth')}
               error={errors.ordersPerMonth}
             />
-          </Field>
-        )}
+        </Field>
         {has.conversations && (
           <Field id={`${id}-conv`} label={L.conversations} error={errors.conversationsPerMonth}>
             <SelectInput
@@ -183,7 +169,6 @@ export function LeadForm({ type }: { type: LeadType }) {
             />
           </Field>
         )}
-        {has.helpdesk && (
         <Field
           id={`${id}-helpdesk`}
           label={L.helpdesk}
@@ -199,7 +184,6 @@ export function LeadForm({ type }: { type: LeadType }) {
             error={errors.helpdesk}
           />
         </Field>
-        )}
       </div>
       {has.topProblem && (
         <Field
@@ -218,7 +202,6 @@ export function LeadForm({ type }: { type: LeadType }) {
       <Button type="submit" disabled={status === 'loading'} className="w-full sm:w-auto">
         {leadForms[type].submit}
       </Button>
-      {type === 'brain_scan' && <p className="text-small text-ink-700">{leadForms.brain_scan.consent}</p>}
       <p aria-live="polite" className="min-h-[22px] text-small text-danger">
         {errors.form}
       </p>

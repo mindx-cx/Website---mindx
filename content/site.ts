@@ -1,5 +1,5 @@
 // Site-wide copy: nav, footer, CTA labels and company facts (spec B1, B10).
-import { appUrl, isWaitlist } from '@/lib/config';
+import { appStoreUrl, appUrl } from '@/lib/config';
 
 export type WorkerId = 'brain' | 'resolve' | 'convert' | 'grow';
 
@@ -27,20 +27,11 @@ export const site = {
   contactEmail: 'founders@themindx.com',
 } as const;
 
-// B10.4 labels, switched by launch mode. CHANGED (29 Sep 2026): while in
-// waitlist mode the main CTA is "Get early access" and every CTA, including
-// "Book a demo", opens the waitlist.
+// CHANGED 25 Dec 2026: MindX AI is in the Shopify App Store, so the main
+// button installs it. "Book a demo" opens the request form on /signup.
 export const ctas = {
-  // CHANGED 3 Oct 2026 (Rajesh): the Shopify app isn't approved yet, so real
-  // stores can't connect. In waitlist mode the CTA is "Get early access" and
-  // /signup collects email + store URL. Set NEXT_PUBLIC_LAUNCH_MODE=live on
-  // approval day to switch back to the Brain Scan and the product sign-up.
-  brainScan: isWaitlist
-    ? { label: 'Get early access', href: '/signup' }
-    : { label: 'Get My Free Brain Scan', href: '/signup' },
-  // CHANGED 3-4 Oct 2026 (Rajesh): "Book a demo" goes to /signup like the main
-  // CTA. The /demo (Contact) and /faq pages were removed on 4 Oct.
-  demo: { label: 'Book a demo', href: '/signup' },
+  install: { label: 'Install on Shopify', href: appStoreUrl },
+  demo: { label: 'Book a demo', href: '/signup/#demo' },
   login: { label: 'Log in', href: `${appUrl}/signin` },
   waitlist: 'Join the waitlist',
   apply: 'Apply now',
@@ -105,7 +96,7 @@ export const footer = {
 // Default CTA band (B10.4 heading, B2.12 body).
 export const ctaBand = {
   heading: 'Give your team the operating power of a billion-dollar brand',
-  body: "Start with a free Brain Scan. Hire MindX Resolve when you're ready.",
+  body: 'Install MindX from the Shopify App Store. Start free, with 100 answers a month.',
 } as const;
 
 // B10.6

@@ -20,10 +20,10 @@ export default function NotFound() {
               Go to the home page
             </Button>
             <Link
-              href={ctas.brainScan.href}
+              href={ctas.install.href}
               className="inline-flex items-center justify-center whitespace-nowrap rounded-ctl bg-surface px-7 py-3.5 text-[15px] font-semibold leading-5 text-fg transition-colors duration-150 hover:bg-muted-bg"
             >
-              {ctas.brainScan.label}
+              {ctas.install.label}
             </Link>
           </div>
         </div>

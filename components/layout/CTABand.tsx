@@ -19,7 +19,7 @@ type CTABandProps = {
 export function CTABand({
   heading = ctaBand.heading,
   body = ctaBand.body,
-  primaryCta = ctas.brainScan,
+  primaryCta = ctas.install,
   secondaryCta = ctas.demo,
 }: CTABandProps) {
   return (

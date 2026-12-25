@@ -92,7 +92,7 @@ PostHog (`NEXT_PUBLIC_POSTHOG_KEY`) loads only after the visitor clicks "Accept 
 - **Header** is the current site's floating pill nav.
 - **Naming**: keep "MindX · The Ecommerce Brain" (founder decision). The competitor EcomBrain (ecombrain.io) uses a similar name; worth a trademark check before launch.
 - **MindX Convert is live**, not "coming 2027". Its page copy is marked `DRAFT` pending product confirmation.
-- **Waitlist launch mode**: while `NEXT_PUBLIC_LAUNCH_MODE=waitlist` (default), main CTAs read "Get early access" and open `/signup`; "Book a demo" opens `/signup` too. Set `live` at launch (9 Nov 2026) to restore the spec's CTAs and turn off the redirects.
+- **Install links**: every main button opens the Shopify App Store listing (`appStoreUrl` in `lib/config.ts`). "Book a demo" opens the form at `/signup/#demo`.
 - **Brain Scan redirect** sends only `?shop=` to the app install flow, not the email (the email is already saved with the lead).
 - **Log in** links to `app.themindx.ai/signin` (the app's real path).
 - **Integration statuses** reflect the product code (Shopify, Gorgias, Zendesk and five messaging channels live), not the spec's planned list.

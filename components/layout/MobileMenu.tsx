@@ -83,8 +83,8 @@ export function MobileMenu() {
           </nav>
 
           <div className="container-x shrink-0 border-t border-navy-700 py-4">
-            <Button href={ctas.brainScan.href} onClick={close} className="w-full">
-              {ctas.brainScan.label}
+            <Button href={ctas.install.href} onClick={close} className="w-full">
+              {ctas.install.label}
             </Button>
           </div>
         </Dialog.Content>

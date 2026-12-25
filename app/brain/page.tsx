@@ -40,7 +40,7 @@ function SplitText({ title, body }: { title: string; body: readonly string[] }) 
 const shopify = byLevel('brain')[0];
 
 // How it works (route /brain). CHANGED 3 Oct 2026 (Rajesh): Connect / Find /
-// Act with product cards, in place of the old dark page of text boxes. Every
+// Explain with product cards, in place of the old dark page of text boxes. Every
 // example uses Shopify data only, because that is all the Brain reads today.
 export default function HowItWorksPage() {
   return (
@@ -55,7 +55,7 @@ export default function HowItWorksPage() {
           </>
         }
         subtitle={howHero.subtitle}
-        primaryCta={ctas.brainScan}
+        primaryCta={ctas.install}
         secondaryCta={howHero.secondaryCta}
       />
 
@@ -67,7 +67,7 @@ export default function HowItWorksPage() {
             <Illustrative label={howConnect.cardNote} />
             <p className="pr-28 text-[15px] font-semibold text-fg">{howConnect.cardTitle}</p>
             <ul className="mt-4 divide-y divide-line">
-              {[shopify, ...byLevel('support')].map((item) => (
+              {[shopify].map((item) => (
                 <li key={item.name} className="flex items-center gap-3 py-3">
                   <IntegrationLogo item={item} size={32} />
                   <span className="flex-1 text-[15px] text-fg">{item.name}</span>
@@ -119,7 +119,7 @@ export default function HowItWorksPage() {
         </div>
       </Section>
 
-      {/* Act */}
+      {/* Explain */}
       <Section theme="cream2" className="border-t border-line">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <SplitText title={howAct.title} body={howAct.body} />

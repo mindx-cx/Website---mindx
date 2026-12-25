@@ -1,15 +1,12 @@
 // Integrations page (spec B8, C7).
 //
-// CHANGED (3 Oct 2026, Rajesh): three honest levels, from an audit of the AWS
-// product code (`test-aws`) on 3 Oct 2026:
-//   brain   -- the Brain reads it today. Only Shopify.
-//   support -- connects today and MindX AI answers customers there (beta). The
-//              Brain does not read these conversations yet.
-//   soon    -- planned. "Coming later" tools are dropped from the page.
-// Email moved from live to soon: its AI reply path is not wired up yet.
+// Two honest levels, checked against the App Store app on 25 Dec 2026:
+//   brain -- the app reads it today. Only Shopify.
+//   soon  -- planned, including the helpdesk and messaging channels, which the
+//            App Store app does not offer.
 // Re-check these levels with engineering whenever the product changes.
 
-export type Level = 'brain' | 'support' | 'soon';
+export type Level = 'brain' | 'soon';
 
 export type Integration = {
   name: string;
@@ -25,9 +22,9 @@ export type Integration = {
 
 export const integrationsHero = {
   eyebrow: 'Integrations',
-  title: 'Connect the tools your store already runs on.',
+  title: 'Starts with Shopify. More tools on the way.',
   subtitle:
-    'MindX starts with Shopify. Your helpdesk and messaging channels connect today for AI support replies, and more tools are on the way.',
+    'MindX works with Shopify today. Helpdesk, messaging, shipping and marketing tools are on the way.',
   secondaryCta: { label: 'Request an integration', href: '#request-integration' },
 } as const;
 
@@ -35,12 +32,7 @@ export const levels: Record<Level, { label: string; title: string; body: string 
   brain: {
     label: 'Live',
     title: 'The Brain reads it',
-    body: 'Connect Shopify and the Brain starts working straight away. It reads your store, finds what needs attention and answers your questions. Read-only to start.',
-  },
-  support: {
-    label: 'Beta',
-    title: 'AI support replies',
-    body: "Connect your helpdesk or messaging channels and MindX AI answers your customers there. The Brain doesn't read these conversations yet. That's next.",
+    body: 'Connect Shopify and the Brain starts working straight away. It reads your store, finds what needs attention and answers your questions. Read-only.',
   },
   soon: {
     label: 'Coming soon',
@@ -51,7 +43,7 @@ export const levels: Record<Level, { label: string; title: string; body: string 
 
 export const cardLabels = {
   reads: 'Reads',
-  connect: 'Connect',
+  connect: 'Install',
   notify: 'Notify me',
 } as const;
 
@@ -62,19 +54,17 @@ export const integrations: Integration[] = [
     level: 'brain',
     category: 'Store',
     logo: 'shopify',
-    oneLine: 'Your orders, customers, products and fulfilments, in one live picture.',
+    oneLine: 'Your orders, products and fulfilments, in one live picture.',
     reads: 'Orders, customers, products, fulfilments',
   },
 
-  // AI support replies (beta)
-  { name: 'Gorgias', level: 'support', category: 'Helpdesk', oneLine: 'Answers tickets, as a reply or an internal note for your team.' },
-  { name: 'Zendesk', level: 'support', category: 'Helpdesk', logo: 'zendesk', oneLine: 'Answers tickets, as a reply or an internal note for your team.' },
-  { name: 'WhatsApp', level: 'support', category: 'Messaging', logo: 'whatsapp', oneLine: 'Answers customer messages on your WhatsApp business number.' },
-  { name: 'Instagram', level: 'support', category: 'Messaging', logo: 'instagram', oneLine: 'Answers direct messages, and replies privately to comments.' },
-  { name: 'Facebook Messenger', level: 'support', category: 'Messaging', logo: 'messenger', oneLine: 'Answers messages sent to your Facebook page.' },
-  { name: 'Website chat', level: 'support', category: 'Messaging', icon: 'chat', oneLine: 'A chat widget on your store that answers shoppers.' },
-
   // On the way
+  { name: 'Gorgias', level: 'soon', category: 'Support and inbox' },
+  { name: 'Zendesk', level: 'soon', category: 'Support and inbox', logo: 'zendesk' },
+  { name: 'WhatsApp', level: 'soon', category: 'Messaging', logo: 'whatsapp' },
+  { name: 'Instagram', level: 'soon', category: 'Messaging', logo: 'instagram' },
+  { name: 'Facebook Messenger', level: 'soon', category: 'Messaging', logo: 'messenger' },
+  { name: 'Website chat', level: 'soon', category: 'Messaging', icon: 'chat' },
   { name: 'Email', level: 'soon', category: 'Support and inbox', icon: 'mail' },
   { name: 'Gmail', level: 'soon', category: 'Support and inbox', logo: 'gmail' },
   { name: 'Shopify Inbox', level: 'soon', category: 'Support and inbox', logo: 'shopify' },
@@ -104,15 +94,15 @@ export const soonCategories = Array.from(new Set(byLevel('soon').map((i) => i.ca
 export const integrationsStart = {
   title: 'How to start',
   steps: [
-    { title: 'Connect Shopify', body: 'One click, read-only. Your Brain starts reading your store.' },
-    { title: 'Get your Brain Scan', body: 'MindX shows you the 3 things worth your attention.' },
-    { title: 'Add your support channels', body: 'Connect your helpdesk or messaging when you want AI replies.' },
+    { title: 'Install from the Shopify App Store', body: 'MindX opens inside your Shopify admin and starts reading your store. Read-only.' },
+    { title: 'See what needs attention', body: 'Falling sales, slower products, orders waiting to ship.' },
+    { title: 'Ask your store anything', body: 'Every answer shows the orders behind it.' },
   ],
 } as const;
 
-export const integrationsTrust = 'Shopify connects read-only to start. You choose which channels MindX answers on.';
+export const integrationsTrust = 'MindX is read-only. It never changes your store and never messages your customers.';
 
 export const integrationsCta = {
   heading: 'Connect your Shopify store. See what MindX finds.',
-  body: "Start with Shopify. Add your support channels when you're ready.",
+  body: "Install free from the Shopify App Store.",
 } as const;

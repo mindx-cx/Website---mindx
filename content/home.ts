@@ -9,7 +9,7 @@ export const hero = {
   titleLead: "Your Shopify store has problems you can't see.",
   titleRotatingPrefix: 'MindX',
   titleRotating: ['finds them.'],
-  subtitle: 'Connect your Shopify store. MindX scans your business and shows you the 3 things worth your attention right now.',
+  subtitle: 'Connect your Shopify store. MindX shows you what needs your attention and answers your questions, with the orders behind every number.',
   trustLine: 'Read-only access · No customer messages · No credit card',
   trustLineWaitlist: 'Read-only access · No customer messages · No credit card',
 } as const;
@@ -362,26 +362,26 @@ export const homeFaq = [
 ];
 
 export const brainScanDemo = {
-  title: 'MindX found 3 things worth looking at.',
-  intro: 'We scanned your store and prioritized what deserves your attention first.',
+  title: 'What MindX finds in a store.',
+  intro: 'An example of what you see after installing: what changed, how big it is and what to look at first.',
   findings: [
     {
       category: 'Revenue',
-      problem: 'Sales dropped 18% this week',
-      evidence: 'Compared with the previous 30 days.',
-      impact: '$4,200 below trend',
+      problem: 'Net sales are down 18%',
+      evidence: 'The last 28 days compared with the 28 before.',
+      impact: '$4,200 less in net sales',
     },
     {
       category: 'Fulfilment',
-      problem: '47 orders are still undelivered',
-      evidence: '12 are beyond the expected delivery window.',
-      impact: 'Rising support volume likely',
+      problem: '47 orders are waiting to ship',
+      evidence: '12 have been waiting for more than a week.',
+      impact: '47 orders affected',
     },
     {
       category: 'Product',
       problem: 'Alpine Jacket sales are falling',
-      evidence: 'Units sold down 31% over the last 14 days.',
-      impact: '$1,800 at-risk revenue',
+      evidence: 'Units sold down 31% over the last 28 days.',
+      impact: '$1,800 less in sales',
     },
   ] as const,
   disclaimer: "Illustrative. Numbers shown are sample data, not your store's data.",
@@ -395,7 +395,7 @@ export const brainExplanation = {
 
 export const homeCta = {
   heading: 'See what MindX finds in your store.',
-  body: 'Connect your Shopify store and get your first Brain Scan.',
+  body: 'Install from the Shopify App Store and start on the Free plan.',
 } as const;
 
 export const trustSection = {

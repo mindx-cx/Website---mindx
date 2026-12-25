@@ -45,8 +45,8 @@ export function readAttribution(): Attribution {
 
 /**
  * The campaign for this visit: the URL's own utm_* values when it has them
- * (an ad click), otherwise the first-landing ones saved in the cookie. Used by
- * /beta so a signup is credited to the ad that brought it.
+ * (an ad click), otherwise the first-landing ones saved in the cookie. So an
+ * install or a demo request is credited to the ad that brought it.
  */
 export function currentCampaign(): Record<'utm_source' | 'utm_medium' | 'utm_campaign' | 'utm_content', string | undefined> {
   const params = new URLSearchParams(window.location.search);
@@ -57,4 +57,25 @@ export function currentCampaign(): Record<'utm_source' | 'utm_medium' | 'utm_cam
     utm_campaign: params.get('utm_campaign') ?? saved.utmCampaign,
     utm_content: params.get('utm_content') ?? saved.utmContent,
   };
+}
+
+/** The campaign as one line of text, for a form with no question of its own for it. */
+export function campaignNote(label: string): string {
+  const c = currentCampaign();
+  return [
+    label,
+    c.utm_source && `source: ${c.utm_source}`,
+    c.utm_medium && `medium: ${c.utm_medium}`,
+    c.utm_campaign && `campaign: ${c.utm_campaign}`,
+    c.utm_content && `content: ${c.utm_content}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+/** Adds this visit's campaign to a link, so the App Store listing's own analytics can see it. */
+export function withCampaign(href: string): string {
+  const url = new URL(href);
+  for (const [key, value] of Object.entries(currentCampaign())) if (value) url.searchParams.set(key, value);
+  return url.toString();
 }
