@@ -1,0 +1,21 @@
+# MindX
+> MindX AI is a Shopify app that reads a merchant's store, finds what needs attention and answers questions in plain English.
+
+MindX AI finds problems such as falling sales, products selling less and orders
+waiting to ship, and shows where each change came from. Every number shows the
+period, the formula and the orders behind it. It is read-only: it never changes
+the store and never messages customers. It reads the last 60 days of orders. It works with Shopify only today.
+
+Install it from the Shopify App Store: https://apps.shopify.com/mindx-brain
+
+## Pricing
+Every plan has every feature. Billed by Shopify.
+- Free: $0, 100 answers a month
+- Pro: $10 a month, 1,000 answers
+- Max: $50 a month, 5,000 answers
+- Ultra: $100 a month, 10,000 answers
+
+## Key pages
+- [How it works](https://themindx.com/brain/)
+- [Pricing](https://themindx.com/pricing/)
+- [Integrations](https://themindx.com/integrations/)
