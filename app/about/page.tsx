@@ -10,12 +10,12 @@ export const metadata = pageMetadata(seo.about);
 
 const beliefIcons = [Layers, CircleCheck, Workflow];
 
-// About (B9.1). CHANGED 3 Oct 2026 (Rajesh): a letter signed by both
-// co-founders, a card for each, and three beliefs. Light cream page in the
+// About (B9.1). CHANGED 3 Oct 2026: a letter signed by the co-founder, a card
+// and three beliefs. Light cream page in the
 // prototype's style, like Home: the old dark hero and the "Become a design
 // partner" button (its page no longer exists) are gone.
 export default function AboutPage() {
-  const [first, second] = about.founders;
+  const { founder } = about;
 
   return (
     <>
@@ -28,27 +28,20 @@ export default function AboutPage() {
             {about.titleLead} <span className="text-brand">{about.titleBrand}</span>
           </h1>
 
-          {/* The letter: one white card, written in "we", signed by both. */}
+          {/* The letter: one white card, written in "we", signed by the co-founder. */}
           <article className="mt-10 rounded-card border border-line bg-white px-6 py-8 shadow-card md:px-14 md:py-12">
             <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
               <div className="flex items-center gap-4">
-                <div className="flex -space-x-3">
-                  {about.founders.map((f) => (
-                    <Image
-                      key={f.name}
-                      src={f.photo}
-                      alt=""
-                      width={56}
-                      height={56}
-                      className="h-14 w-14 rounded-pill border-2 border-white object-cover object-[50%_30%]"
-                    />
-                  ))}
-                </div>
+                <Image
+                  src={founder.photo}
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="h-14 w-14 rounded-pill object-cover object-[50%_30%]"
+                />
                 <div>
-                  <p className="font-display text-[18px] leading-snug text-fg">
-                    {first.name} and {second.name}
-                  </p>
-                  <p className="text-small text-muted-fg">Co-founders, MindX AI</p>
+                  <p className="font-display text-[18px] leading-snug text-fg">{founder.name}</p>
+                  <p className="text-small text-muted-fg">Co-founder, MindX AI</p>
                 </div>
               </div>
               <p className="text-xs uppercase tracking-[0.14em] text-muted-fg">{about.dateLabel}</p>
@@ -67,13 +60,9 @@ export default function AboutPage() {
 
             <footer className="mt-10 border-t border-line pt-6">
               <p className="font-display text-[18px] italic text-fg">{about.signOff}</p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                {about.founders.map((f) => (
-                  <div key={f.name}>
-                    <p className="font-display text-[19px] font-medium text-fg">{f.name}</p>
-                    <p className="text-small text-muted-fg">{f.role}</p>
-                  </div>
-                ))}
+              <div className="mt-4">
+                <p className="font-display text-[19px] font-medium text-fg">{founder.name}</p>
+                <p className="text-small text-muted-fg">{founder.role}</p>
               </div>
               <a
                 href={`mailto:${about.contactEmail}`}
@@ -88,36 +77,32 @@ export default function AboutPage() {
 
       <Section theme="cream" className="pt-0 md:pt-0">
         <div className="mx-auto max-w-[780px]">
-          <h2 className="t-h2 text-fg">{about.foundersTitle}</h2>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
-            {about.founders.map((f) => (
-              <div key={f.name} className="flex flex-col gap-4 rounded-card border border-line bg-white p-6 shadow-card">
-                <div className="flex items-center gap-4">
-                  <Image
-                    src={f.photo}
-                    alt={f.name}
-                    width={72}
-                    height={72}
-                    className="h-[72px] w-[72px] rounded-pill object-cover object-[50%_30%]"
-                  />
-                  <div>
-                    <p className="text-[17px] font-semibold text-fg">{f.name}</p>
-                    <p className="text-small text-muted-fg">{f.role}</p>
-                  </div>
-                </div>
-                <p className="text-[15px] leading-relaxed text-fg">{f.bio}</p>
-                <a
-                  href={f.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-auto inline-flex items-center gap-2 text-small font-medium text-brand hover:underline"
-                >
-                  <Linkedin className="h-4 w-4" aria-hidden="true" />
-                  LinkedIn
-                  <span className="sr-only">profile of {f.name}</span>
-                </a>
+          <h2 className="t-h2 text-fg">{about.founderTitle}</h2>
+          <div className="mt-8 flex flex-col gap-4 rounded-card border border-line bg-white p-6 shadow-card">
+            <div className="flex items-center gap-4">
+              <Image
+                src={founder.photo}
+                alt={founder.name}
+                width={72}
+                height={72}
+                className="h-[72px] w-[72px] rounded-pill object-cover object-[50%_30%]"
+              />
+              <div>
+                <p className="text-[17px] font-semibold text-fg">{founder.name}</p>
+                <p className="text-small text-muted-fg">{founder.role}</p>
               </div>
-            ))}
+            </div>
+            <p className="text-[15px] leading-relaxed text-fg">{founder.bio}</p>
+            <a
+              href={founder.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto inline-flex items-center gap-2 text-small font-medium text-brand hover:underline"
+            >
+              <Linkedin className="h-4 w-4" aria-hidden="true" />
+              LinkedIn
+              <span className="sr-only">profile of {founder.name}</span>
+            </a>
           </div>
         </div>
       </Section>

@@ -1,7 +1,7 @@
 // Company pages copy (spec B9.1 About, B9.2 Design Partners).
-// CHANGED (3 Oct 2026, Rajesh): the About page is a founders' letter signed by
-// both co-founders, with a card each and three beliefs. This reverses the
-// 29 Sep "no team section" decision. No Careers page.
+// CHANGED (3 Oct 2026, Rajesh): the About page is a founder's letter, with a card
+// and three beliefs. This reverses the 29 Sep "no team section" decision. No
+// Careers page. CHANGED 26 Dec 2026: Sharmila Kabilar is the only founder shown.
 import { launch } from './waitlist';
 
 export const about = {
@@ -31,25 +31,15 @@ export const about = {
     "MindX is in the Shopify App Store now. If that sounds like you, install it and start on the Free plan.",
   signOff: 'Onward,',
   contactEmail: 'founders@themindx.com',
-  foundersTitle: 'The founders',
-  founders: [
-    {
-      name: 'Rajesh Dayalan',
-      role: 'Co-founder & CEO',
-      bio: 'Engineer and product builder focused on using AI to transform how e-commerce businesses serve their customers.',
-      photo: '/team/rajesh-dayalan.webp',
-      linkedin: 'https://www.linkedin.com/in/rajesh-dayalan-82849073',
-    },
-    {
-      name: 'Sharmila Kabilar',
-      role: 'Co-founder & Product',
-      bio: 'Product leader focused on turning customer problems into simple, AI-first experiences for e-commerce businesses.',
-      photo: '/team/sharmila-kabilar.webp',
-      linkedin: 'https://www.linkedin.com/in/sharmila-kabilar-747739153/',
-    },
-  ],
+  founderTitle: 'Meet our co-founder',
+  founder: {
+    name: 'Sharmila Kabilar',
+    role: 'Co-founder & Product',
+    bio: 'Product leader focused on turning customer problems into simple, AI-first experiences for e-commerce businesses.',
+    photo: '/team/sharmila-kabilar.webp',
+    linkedin: 'https://www.linkedin.com/in/sharmila-kabilar-747739153/',
+  },
   beliefsTitle: 'What we believe',
-  // Rajesh's wording, 3 Oct 2026.
   beliefs: [
     'AI becomes powerful when it understands the full context of the customer, order, product and business.',
     'Agents should resolve, not just respond.',
