@@ -60,7 +60,7 @@ export const seo = {
     path: '/about',
     title: 'About MindX AI — The Ecommerce Brain Company',
     description:
-      'Why we built MindX, the Ecommerce Brain for Shopify: a letter from co-founder Sharmila Kabilar.',
+      'Why we built MindX, the Ecommerce Brain for Shopify: a letter from founder Sharmila Kabilar.',
   },
   designPartners: {
     path: '/signup',

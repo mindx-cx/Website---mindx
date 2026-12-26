@@ -10,7 +10,7 @@ export const metadata = pageMetadata(seo.about);
 
 const beliefIcons = [Layers, CircleCheck, Workflow];
 
-// About (B9.1). CHANGED 3 Oct 2026: a letter signed by the co-founder, a card
+// About (B9.1). CHANGED 3 Oct 2026: a letter signed by the founder, a card
 // and three beliefs. Light cream page in the
 // prototype's style, like Home: the old dark hero and the "Become a design
 // partner" button (its page no longer exists) are gone.
@@ -28,7 +28,7 @@ export default function AboutPage() {
             {about.titleLead} <span className="text-brand">{about.titleBrand}</span>
           </h1>
 
-          {/* The letter: one white card, written in "we", signed by the co-founder. */}
+          {/* The letter: one white card, written in "we", signed by the founder. */}
           <article className="mt-10 rounded-card border border-line bg-white px-6 py-8 shadow-card md:px-14 md:py-12">
             <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
               <div className="flex items-center gap-4">
@@ -41,7 +41,7 @@ export default function AboutPage() {
                 />
                 <div>
                   <p className="font-display text-[18px] leading-snug text-fg">{founder.name}</p>
-                  <p className="text-small text-muted-fg">Co-founder, MindX AI</p>
+                  <p className="text-small text-muted-fg">Founder, MindX AI</p>
                 </div>
               </div>
               <p className="text-xs uppercase tracking-[0.14em] text-muted-fg">{about.dateLabel}</p>
