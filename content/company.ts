@@ -31,10 +31,10 @@ export const about = {
     "MindX is in the Shopify App Store now. If that sounds like you, install it and start on the Free plan.",
   signOff: 'Onward,',
   contactEmail: 'founders@themindx.com',
-  founderTitle: 'Meet our co-founder',
+  founderTitle: 'Meet our founder',
   founder: {
     name: 'Sharmila Kabilar',
-    role: 'Co-founder & Product',
+    role: 'Founder',
     bio: 'Product leader focused on turning customer problems into simple, AI-first experiences for e-commerce businesses.',
     photo: '/team/sharmila-kabilar.webp',
     linkedin: 'https://www.linkedin.com/in/sharmila-kabilar-747739153/',
