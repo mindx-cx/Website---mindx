@@ -97,7 +97,7 @@ export const brainFaq = [
   {
     id: 'cost',
     q: 'What does it cost?',
-    a: 'There is a free plan with 100 answers a month and no card to enter. Pro is $10 a month for 1,000 answers, Max $50 for 5,000 and Ultra $100 for 10,000. Every plan has every feature; you pay for the answers you use, not for seats.',
+    a: 'There is a free plan with 100 answers a month and no card to enter. Pro is $10 a month for 1,000 answers, Max $50 for 5,000 and Ultra $100 for 10,000. Every plan has every feature; the price depends on how many answers you get each month, not on seats.',
   },
   {
     id: 'data',

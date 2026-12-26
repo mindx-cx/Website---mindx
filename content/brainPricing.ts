@@ -7,7 +7,7 @@ import { ctas } from './site';
 
 export const brainPricingHero = {
   eyebrow: 'Pricing',
-  title: 'Start free. Pay only for the answers you use.',
+  title: 'Start free. Upgrade when you need more answers.',
   subtitle:
     'Every plan has every MindX feature. The plans differ only in how many answers you get each month.',
 } as const;
