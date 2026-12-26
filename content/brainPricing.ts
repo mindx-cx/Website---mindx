@@ -7,9 +7,9 @@ import { ctas } from './site';
 
 export const brainPricingHero = {
   eyebrow: 'Pricing',
-  title: 'Start free. Pay only for the answers you use.',
+  title: 'Start free. Upgrade when you need more answers.',
   subtitle:
-    'One answered question is one credit. Every plan has every MindX feature; the plans differ only in how many credits you get each month.',
+    'Every plan has every MindX feature. The plans differ only in how many answers you get each month.',
 } as const;
 
 export type Plan = {
@@ -36,7 +36,7 @@ export const plans: readonly Plan[] = [
     featured: false,
     note: 'No credit card.',
     includes: [
-      '100 credits each month',
+      '100 answers each month',
       'Every MindX feature, nothing locked',
       'No plan or card needed to start',
       'Every number shows the orders behind it',
@@ -52,7 +52,7 @@ export const plans: readonly Plan[] = [
     featured: true,
     note: 'Install free, then pick Pro in Billing.',
     includes: [
-      '1,000 credits each month',
+      '1,000 answers each month',
       'Everything in Free',
       'Ask, find and explain on your Shopify data',
       'Read-only: MindX never changes your store',
@@ -68,7 +68,7 @@ export const plans: readonly Plan[] = [
     featured: false,
     note: 'Install free, then pick Max in Billing.',
     includes: [
-      '5,000 credits each month',
+      '5,000 answers each month',
       'Everything in Pro',
       'Room for the whole month, every day',
       'Read-only: MindX never changes your store',
@@ -84,17 +84,17 @@ export const plans: readonly Plan[] = [
     featured: false,
     note: 'Install free, then pick Ultra in Billing.',
     includes: [
-      '10,000 credits each month',
+      '10,000 answers each month',
       'Everything in Max',
-      'The most credits, for heavy daily use',
+      'The most answers, for heavy daily use',
       'Read-only: MindX never changes your store',
     ],
   },
 ] as const;
 
 export const creditsNote = {
-  title: 'What is a credit?',
-  body: "One answered question uses one credit. Greetings, follow-up choices and questions MindX can't answer are free. Your plan's credits renew every month; extra credits you buy carry over until you use them.",
+  title: 'What counts as an answer?',
+  body: "One question that MindX answers counts as one answer; the app calls it a credit. Greetings, follow-up choices and questions MindX can't answer are free. Your plan's answers renew every month; extra answers you buy carry over until you use them.",
 } as const;
 
 export const brainPricingFaqTitle = 'Pricing questions';
@@ -102,8 +102,13 @@ export const brainPricingFaqTitle = 'Pricing questions';
 export const brainPricingFaq = [
   {
     id: 'credits-run-out',
-    q: 'What happens when I run out of credits?',
-    a: 'MindX stops and tells you. It never quietly bills you for more. Move up a plan, buy extra credits on a paid plan, or wait for your credits to renew next month.',
+    q: 'What happens when I run out of answers?',
+    a: 'MindX stops and tells you. It never quietly bills you for more. Move up a plan, buy extra answers on a paid plan, or wait for your answers to renew next month.',
+  },
+  {
+    id: 'history',
+    q: 'Do paid plans read older orders?',
+    a: 'No. Every plan reads the last 60 days of orders.',
   },
   {
     id: 'seats',
@@ -113,7 +118,7 @@ export const brainPricingFaq = [
   {
     id: 'cancel',
     q: 'Can I cancel?',
-    a: 'Any time, from Billing inside MindX. You move to the Free plan and keep 100 credits a month.',
+    a: 'Any time, from Billing inside MindX. You move to the Free plan and keep 100 answers a month.',
   },
   {
     id: 'shopify-billing',

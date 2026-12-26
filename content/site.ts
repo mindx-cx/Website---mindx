@@ -68,12 +68,14 @@ export const footer = {
       links: [
         { label: 'How it works', href: '/brain' },
         { label: 'Integrations', href: '/integrations' },
+        { label: 'Pricing', href: '/pricing' },
       ],
     },
     {
       title: 'Company',
       links: [
         { label: 'About', href: '/about' },
+        { label: 'Email support', href: 'mailto:support@themindx.ai' },
       ],
     },
     {

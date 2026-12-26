@@ -50,7 +50,16 @@ export function Header() {
           </Button>
         </div>
 
-        <MobileMenu />
+        {/* On phones the install button is always in the bar, so nothing on the
+            page (such as the cookie box) can hide the only way to install. */}
+        <div className="flex items-center gap-1 lg:hidden">
+          <Button href={ctas.install.href} variant="nav" arrow={false}>
+            <span>
+              Install<span className="max-sm:sr-only"> on Shopify</span>
+            </span>
+          </Button>
+          <MobileMenu />
+        </div>
       </div>
     </header>
   );

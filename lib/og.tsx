@@ -33,7 +33,7 @@ export function ogImage(title: string, eyebrow = 'MindX AI · The Ecommerce Brai
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 26, color: '#AEB8D2' }}>
           <span>themindx.ai</span>
-          <span>AI Workers for Shopify</span>
+          <span>On the Shopify App Store</span>
         </div>
       </div>
     ),

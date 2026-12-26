@@ -44,10 +44,11 @@ export function CookieBanner() {
   return (
     <section
       aria-label="Cookie preferences"
-      className="fixed inset-x-4 bottom-4 z-50 rounded-2xl border border-line bg-white p-5 text-fg shadow-[0_8px_30px_rgba(19,20,25,0.12)] sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-[400px]"
+      className="fixed inset-x-2 bottom-2 z-50 rounded-2xl border border-line bg-white px-4 py-3 text-fg shadow-[0_8px_30px_rgba(19,20,25,0.12)] sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-[400px] sm:p-5"
     >
-      <p className="text-small text-muted-fg">{cookieBanner.text}</p>
-      <div className="mt-4 flex flex-wrap items-center gap-2">
+      {/* Compact on phones, so it does not cover the hero's install button. */}
+      <p className="text-[13px] leading-[18px] text-muted-fg sm:text-small">{cookieBanner.text}</p>
+      <div className="mt-2.5 flex flex-wrap items-center gap-2 sm:mt-4">
         <Button variant="nav" onClick={() => choose('all')}>
           {cookieBanner.acceptAll}
         </Button>
@@ -56,7 +57,7 @@ export function CookieBanner() {
         </button>
         <button
           type="button"
-          className="ml-auto px-2 py-2 text-[14px] font-medium leading-5 text-muted-fg underline-offset-4 hover:text-fg hover:underline"
+          className="ml-auto px-1 py-2 sm:px-2 text-[14px] font-medium leading-5 text-muted-fg underline-offset-4 hover:text-fg hover:underline"
           aria-expanded={showSettings}
           aria-controls={`${id}-settings`}
           onClick={() => setShowSettings((v) => !v)}

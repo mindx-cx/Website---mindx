@@ -8,7 +8,7 @@ export const installPage = {
   steps: [
     { title: 'Install from the Shopify App Store', body: 'MindX opens inside your Shopify admin. There is no separate account to create.' },
     { title: 'See what needs attention', body: 'Falling sales, products selling less, orders waiting to ship.' },
-    { title: 'Ask your store anything', body: 'The Free plan includes 100 answers a month.' },
+    { title: 'Ask your store anything', body: 'The Free plan includes 100 answers a month, about your last 60 days of orders.' },
     { title: 'Need more answers?', body: 'Choose Pro, Max or Ultra under Billing in the app. Shopify adds it to your Shopify invoice.' },
   ],
   demo: {
