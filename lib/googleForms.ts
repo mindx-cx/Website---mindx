@@ -29,8 +29,9 @@ const FORM_URLS: Record<GoogleFormKey, string> = {
   waitlist: WAITLIST,
   designPartner: DESIGN_PARTNER,
   newsletter: NEWSLETTER,
-  // There is no integration-request form: those emails go to the newsletter form.
-  integrationRequest: NEWSLETTER,
+  // There is no integration-request form. The newsletter form has only an email
+  // question, so requests go to the waitlist form, which can hold the tool name.
+  integrationRequest: WAITLIST,
 };
 
 /**
@@ -63,11 +64,13 @@ export const FIELD_MAP: Record<GoogleFormKey, Record<string, string>> = {
     email: "entry.221147136", // EmailID
   },
   integrationRequest: {
-    email: "entry.221147136",
+    email: "entry.149056745", // Email
+    shopDomain: "entry.1327888921", // Store URL (required in the form)
+    tool: "entry.1866834130", // HelpDesk You USE: "Integration request: <tool>"
   },
 };
 
-/** "Rajesh Dayalan" -> { firstname, lastname }; a single word is the first name. */
+/** "Maya Chen" -> { firstname, lastname }; a single word is the first name. */
 export function splitName(full?: string): { firstname?: string; lastname?: string } {
   const parts = (full ?? "").trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return {};

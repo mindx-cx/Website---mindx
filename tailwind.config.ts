@@ -35,8 +35,10 @@ const config: Config = {
       fg: 'rgb(var(--fg-rgb) / <alpha-value>)', // body text
       surface: 'rgb(var(--surface-rgb) / <alpha-value>)', // avatar tiles, chips, inset fills
       'muted-bg': 'rgb(var(--muted-bg-rgb) / <alpha-value>)', // muted fills on cream
-      'muted-fg': 'rgb(var(--muted-fg-rgb) / <alpha-value>)', // secondary text
-      'subtle-fg': 'rgb(var(--subtle-fg-rgb) / <alpha-value>)', // tertiary text, placeholder
+      // Darker than the shared tokens (#6B7A94, #9AAABF), which are too light for
+      // small text on the page backgrounds (WCAG AA asks for 4.5:1).
+      'muted-fg': 'rgb(83 97 122 / <alpha-value>)', // secondary text
+      'subtle-fg': 'rgb(91 105 130 / <alpha-value>)', // tertiary text, placeholder
       // Meaning, not decoration: one colour per kind of problem, so a merchant
       // learns the colour once and reads the card without reading the label.
       signal: {

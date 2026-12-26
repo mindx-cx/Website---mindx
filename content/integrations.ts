@@ -55,7 +55,7 @@ export const integrations: Integration[] = [
     category: 'Store',
     logo: 'shopify',
     oneLine: 'Your orders, products and fulfilments, in one live picture.',
-    reads: 'Orders, customers, products, fulfilments',
+    reads: 'Orders from the last 60 days, customer totals, products, fulfilments',
   },
 
   // On the way

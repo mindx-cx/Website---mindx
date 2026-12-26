@@ -19,7 +19,7 @@ export function BrainHero() {
   const right = brainHero.entities.slice(LEFT.length);
 
   return (
-    <section className="relative overflow-hidden bg-cream pb-20 pt-16 md:pb-24 md:pt-20">
+    <section className="relative overflow-hidden bg-cream pb-20 pt-6 sm:pt-16 md:pb-24 md:pt-20">
       {/* A soft brand glow behind the mark, so the centre of the hero has some
           depth without introducing a second background colour. */}
       <div
@@ -46,8 +46,8 @@ export function BrainHero() {
         <div className="relative mx-auto max-w-[760px] text-center">
           {/* The brain at the centre of the integrations: the real MX mark, white
               on the brand circle. */}
-          <span className="mx-auto mb-8 flex h-[88px] w-[88px] items-center justify-center rounded-pill bg-brand shadow-[0_18px_50px_-12px_rgba(0,98,255,0.55)]">
-            <Image src="/brand/mindx-ai-mark-white.svg" alt="" width={52} height={33} className="h-auto w-[52px]" />
+          <span className="mx-auto mb-5 flex h-12 w-12 sm:mb-8 sm:h-[88px] sm:w-[88px] items-center justify-center rounded-pill bg-brand shadow-[0_18px_50px_-12px_rgba(0,98,255,0.55)]">
+            <Image src="/brand/mindx-ai-mark-white.svg" alt="" width={52} height={33} className="h-auto w-7 sm:w-[52px]" />
           </span>
 
           <h1 className="t-display text-fg">
@@ -62,9 +62,9 @@ export function BrainHero() {
             </span>
           </h1>
 
-          <p className="t-body-l mx-auto mt-6 max-w-[560px] text-muted-fg">{hero.subtitle}</p>
+          <p className="t-body-l mx-auto mt-4 max-w-[560px] sm:mt-6 text-muted-fg">{hero.subtitle}</p>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-col items-center sm:mt-8 justify-center gap-3 sm:flex-row">
             <Button href={ctas.install.href} variant="brand" arrow={false}>
               {ctas.install.label}
             </Button>

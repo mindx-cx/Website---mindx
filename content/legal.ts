@@ -16,7 +16,7 @@ export const legalPages: Record<
   terms: {
     title: 'Terms of Service',
     description: 'The terms that govern your use of MindX.',
-    updated: '11 November 2026',
+    updated: '26 December 2026',
     file: 'terms.html',
   },
   privacy: {

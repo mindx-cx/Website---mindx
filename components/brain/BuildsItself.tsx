@@ -21,7 +21,7 @@ export function BuildsItself({ theme = 'cream' }: { theme?: 'cream' | 'cream2' }
                 <MessageCircleQuestion className="h-[18px] w-[18px] text-brand" aria-hidden="true" />
               </span>
               <span className="text-[15px] leading-snug text-fg">{question}</span>
-              <span className="text-xs text-subtle-fg">1 credit</span>
+              <span className="text-xs text-subtle-fg">1 answer</span>
             </li>
           ))}
         </ul>

@@ -4,12 +4,12 @@
 MindX AI finds problems such as falling sales, products selling less and orders
 waiting to ship, and shows where each change came from. Every number shows the
 period, the formula and the orders behind it. It is read-only: it never changes
-the store and never messages customers. It works with Shopify only today.
+the store and never messages customers. It reads the last 60 days of orders. It works with Shopify only today.
 
 Install it from the Shopify App Store: https://apps.shopify.com/mindx-brain
 
 ## Pricing
-Every plan has every feature. One answered question uses one answer. Billed by Shopify.
+Every plan has every feature. Billed by Shopify.
 - Free: $0, 100 answers a month
 - Pro: $10 a month, 1,000 answers
 - Max: $50 a month, 5,000 answers

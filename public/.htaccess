@@ -24,6 +24,8 @@ RewriteRule ^app(/.*)?$ https://app.themindx.com/app$1 [R=302,L]
 Redirect 301 /index.html /
 Redirect 301 /privacy-policy.html /privacy/
 Redirect 301 /terms-of-service.html /terms/
+Redirect 301 /privacy-policy /privacy/
+Redirect 301 /terms-of-service /terms/
 
 # --- Removed pages -----------------------------------------------------------
 Redirect 301 /brain-scan /signup/
@@ -38,6 +40,13 @@ RewriteRule ^(.*)$ /$1/ [R=301,L]
 
 # --- 404 ---------------------------------------------------------------------
 ErrorDocument 404 /404.html
+
+# --- Sharing pictures --------------------------------------------------------
+# Next writes these PNGs without a file extension, so Apache sends no type and
+# some apps then ignore the picture.
+<FilesMatch "^opengraph-image$">
+  ForceType image/png
+</FilesMatch>
 
 # --- Caching -----------------------------------------------------------------
 # Next fingerprints everything under /_next/static, so those are safe to cache

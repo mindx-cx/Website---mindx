@@ -41,7 +41,7 @@ export const buildsItself = {
   title: 'Ask your store anything.',
   body: 'No dashboards to configure, no reports to set up. Connect Shopify and ask in plain English.',
   questions: [
-    'How did revenue do last month compared to the month before?',
+    'How did revenue do in the last 28 days compared to the 28 before?',
     'Which products have gone quiet in the last 30 days?',
     'How many orders are still waiting to ship?',
     'What is coming back, and why?',
@@ -97,12 +97,12 @@ export const brainFaq = [
   {
     id: 'cost',
     q: 'What does it cost?',
-    a: 'There is a free plan with 100 credits a month and no card to enter; one answered question is one credit. Pro is $10 a month for 1,000 credits, Max $50 for 5,000 and Ultra $100 for 10,000. Every plan has every feature; you pay for the answers you use, not for seats.',
+    a: 'There is a free plan with 100 answers a month and no card to enter. Pro is $10 a month for 1,000 answers, Max $50 for 5,000 and Ultra $100 for 10,000. Every plan has every feature; you pay for the answers you use, not for seats.',
   },
   {
     id: 'data',
     q: 'What data does it read?',
-    a: 'Only what you connect, and only the read scopes needed to answer. On Shopify that is orders, products and customers. It is read-only: it never changes your store.',
+    a: 'Only what you connect, and only the read scopes needed to answer. On Shopify that is orders from the last 60 days, products and customer totals. It is read-only: it never changes your store.',
   },
   {
     id: 'replace-apps',

@@ -97,10 +97,16 @@ function RequestForm({
     try {
       // Hidden field only a bot fills in: report success without submitting.
       //
-      // Only the email is sent. There is no integration-request form, so these
-      // land in the newsletter Google Form and the requested tool is dropped --
-      // it has no question to go in. The analytics event below records it.
-      if (!honeypot) await submitGoogleForm('integrationRequest', { email: data.email });
+      // These land in the waitlist Google Form. Its Store URL question is
+      // required, and Google drops a submission without it silently, so a
+      // blank store is sent as "Not given".
+      if (!honeypot) {
+        await submitGoogleForm('integrationRequest', {
+          email: checked.data.email,
+          shopDomain: checked.data.shopDomain ?? 'Not given',
+          tool: `Integration request: ${checked.data.tool}`,
+        });
+      }
       track('integration_request', { tool });
       setState('success');
     } catch (err) {

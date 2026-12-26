@@ -72,7 +72,7 @@ export function SectionHeader({
     <div className={cn('max-w-text', align === 'center' && 'mx-auto text-center', className)}>
       {eyebrow && <p className={cn('t-eyebrow mb-3', onDark ? 'text-mint-400' : 'text-blue-600')}>{eyebrow}</p>}
       <Heading className={Heading === 'h1' ? 't-h1' : 't-h2'}>{title}</Heading>
-      {body && <p className={cn('mt-4', onDark ? 'text-gray-300' : 'text-gray-500')}>{body}</p>}
+      {body && <p className={cn('mt-4', onDark ? 'text-gray-300' : 'text-muted-fg')}>{body}</p>}
     </div>
   );
 }
