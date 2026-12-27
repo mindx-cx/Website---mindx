@@ -77,6 +77,5 @@ Set `NEXT_PUBLIC_LAUNCH_MODE=live` in Vercel and redeploy. Buttons switch back t
 ## Good to know
 
 - After 5 form submissions in a minute you'll see "Too many tries". That's the rate limit.
-- `/styleguide` is an internal page showing all colors and components (not indexed).
 - Leads with no HubSpot form yet (demo, Brain Scan, integration requests) go to Slack or the optional private-app token only.
 - Contact for decisions: Rajesh (founders@themindx.com).
