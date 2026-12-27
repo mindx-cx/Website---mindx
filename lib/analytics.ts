@@ -22,6 +22,7 @@ export type AnalyticsEvent =
   | 'pricing_calculator_used'
   | 'integration_search'
   | 'integration_request'
+  | 'sample_question'
   | 'faq_open';
 
 type Props = Record<string, string | number | boolean | undefined>;

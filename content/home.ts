@@ -11,6 +11,7 @@ export const hero = {
   titleRotating: ['finds them.'],
   subtitle: 'Connect your Shopify store. MindX shows you what needs your attention and answers your questions, with the orders behind every number.',
   trustLine: 'Read-only access · No customer messages · No credit card',
+  tryLink: 'Or try it first on a sample store',
   trustLineWaitlist: 'Read-only access · No customer messages · No credit card',
 } as const;
 

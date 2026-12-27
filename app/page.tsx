@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import { BrainHero } from '@/components/brain/BrainHero';
-import { BuildsItself } from '@/components/brain/BuildsItself';
-import { EvidenceCard } from '@/components/brain/EvidenceCard';
 import { IntegrationStrip } from '@/components/brain/IntegrationStrip';
 import { KnowsYourStore } from '@/components/brain/KnowsYourStore';
 import { ProblemCards } from '@/components/brain/ProblemCards';
+import { SampleStore } from '@/components/brain/SampleStore';
 import { CTABand } from '@/components/layout/CTABand';
 import { FAQAccordion } from '@/components/sections/FAQAccordion';
 import { Section, SectionHeader } from '@/components/ui/Section';
@@ -21,6 +20,9 @@ import { brainExplanation, homeCta } from '@/content/home';
  * CHANGED 3 Oct 2026: sections alternate cream and cream-2 so the page has a
  * rhythm instead of one flat colour, and a short "See how it works" teaser
  * replaces the four text steps that repeated the How it works page.
+ *
+ * CHANGED 26 Dec 2026: the question list and the single example answer became one
+ * section where a visitor picks a question and sees the answer (SampleStore).
  *
  * Layout and design tokens are the prototype's; the words are the ones Rajesh
  * wrote in content/home.ts, which stays the single owner of them. The old
@@ -57,17 +59,16 @@ export default function HomePage() {
         </ol>
       </Section>
 
-      <BuildsItself theme="cream2" />
-      <EvidenceCard />
+      <SampleStore theme="cream2" />
 
-      <Section theme="cream2" id="faq" className="border-y border-line" reveal>
+      <Section theme="cream" id="faq" reveal>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
           <SectionHeader title={brainFaqTitle} />
           <FAQAccordion items={brainFaq} />
         </div>
       </Section>
 
-      <KnowsYourStore />
+      <KnowsYourStore theme="cream2" />
       <CTABand heading={homeCta.heading} body={homeCta.body} />
     </>
   );

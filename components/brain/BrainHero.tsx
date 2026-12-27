@@ -79,6 +79,9 @@ export function BrainHero() {
           </div>
 
           <p className="mt-4 text-small text-subtle-fg">{hero.trustLine}</p>
+          <a href="#try" className="mt-3 inline-block py-1 text-[15px] font-medium text-brand hover:underline">
+            {hero.tryLink} ↓
+          </a>
         </div>
 
         {/* Below lg the labels become a plain wrapped row: same information,

@@ -37,34 +37,6 @@ export const integrationStrip = {
   more: { label: 'More on the way', href: '/integrations' },
 } as const;
 
-export const buildsItself = {
-  title: 'Ask your store anything.',
-  body: 'No dashboards to configure, no reports to set up. Connect Shopify and ask in plain English.',
-  questions: [
-    'How did revenue do in the last 28 days compared to the 28 before?',
-    'Which products have gone quiet in the last 30 days?',
-    'How many orders are still waiting to ship?',
-    'What is coming back, and why?',
-    'Which products were refunded most last month?',
-  ],
-} as const;
-
-// CHANGED 25 Dec 2026: replaces "You approve every message". The app is
-// read-only and does not write or send messages, so the page shows what it
-// does do: the working behind each number.
-export const evidenceSection = {
-  title: 'Every number shows its working.',
-  body: 'Open any answer to see the period it covers, how it was worked out and the orders behind it. MindX is read-only: it never changes your store and never messages your customers.',
-  question: 'What were my net sales last week?',
-  answer: 'Net sales were $18,420, from 214 orders.',
-  rows: [
-    { label: 'Period', value: 'Monday to Sunday, in your store\u2019s time zone' },
-    { label: 'Formula', value: 'Gross sales, less discounts and returns' },
-    { label: 'Orders used', value: '214' },
-  ],
-  note: 'Illustrative. Sample data, not your store\u2019s data.',
-} as const;
-
 export const knowsYourStore = {
   // The heading is composed in the component so the second sentence can carry
   // the brand colour; kept here too for anything that needs it as one string.
