@@ -12,16 +12,16 @@
 // old site.
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://themindx.com';
 
-// Relative, because the product now lives at /app on this same domain.
+// Absolute, on app.themindx.com, because that is the address where Google
+// sign-in works.
 //
-// It used to be an absolute https://app.themindx.ai, which sent anyone
-// clicking "Log in" on themindx.com to a different environment's front end --
-// it then built a Google auth URL on themindx.ai and 404ed. One domain means
-// one origin, and a relative path cannot point at the wrong one.
+// It used to be the relative '/app'. The same product answers there, but Google
+// sign-in started on themindx.com ended on a "Whitelabel Error Page", while
+// the same sign-in started on app.themindx.com worked (checked 27 Dec 2026).
+// The sign-in service only returns people to addresses on its approved list.
 //
-// Still overridable: a preview deployment on another host sets
-// NEXT_PUBLIC_APP_URL to an absolute URL.
-export const appUrl = process.env.NEXT_PUBLIC_APP_URL || '/app';
+// Still overridable with NEXT_PUBLIC_APP_URL.
+export const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://app.themindx.com/app';
 
 /** Highlight [placeholders] in preview builds. */
 export const showPlaceholders = process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === 'true';
