@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { CircleCheck, PackageX, TrendingDown, Truck, UserRound } from 'lucide-react';
+import { CircleCheck, PackageX, TrendingDown, TrendingUp, Truck, UserRound } from 'lucide-react';
 import { CTABand } from '@/components/layout/CTABand';
 import { FAQAccordion } from '@/components/sections/FAQAccordion';
 import { IntegrationLogo, LevelPill } from '@/components/sections/IntegrationCards';
@@ -18,6 +18,7 @@ export const metadata = pageMetadata(seo.brain);
 // One colour per kind of finding, the same mapping as Home's problem cards.
 const KIND = {
   revenue: { icon: TrendingDown, fg: 'text-signal-revenue', bg: 'bg-signal-revenue/10' },
+  discounts: { icon: TrendingUp, fg: 'text-signal-revenue', bg: 'bg-signal-revenue/10' },
   fulfilment: { icon: Truck, fg: 'text-signal-fulfilment', bg: 'bg-signal-fulfilment/10' },
   product: { icon: PackageX, fg: 'text-signal-product', bg: 'bg-signal-product/10' },
   customer: { icon: UserRound, fg: 'text-muted-fg', bg: 'bg-surface' },
