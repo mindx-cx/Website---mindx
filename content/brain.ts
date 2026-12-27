@@ -38,7 +38,7 @@ export const howFind = {
     { kind: 'fulfilment', title: '47 orders', pill: 'Waiting to ship', body: '12 of them have been waiting for more than a week.', source: 'Fulfilments', action: 'See orders' },
     { kind: 'customer', title: 'Returning customers', pill: 'Down', body: 'Fewer orders from returning customers than in the 28 days before.', source: 'Orders', action: 'Show me' },
     { kind: 'product', title: 'Linen Shirt · M', pill: 'Running out', body: 'About 6 days of stock left at this pace.', source: 'Inventory', action: 'Show me' },
-    { kind: 'revenue', title: 'Discounts', pill: 'Up', body: 'Discounts take a bigger share of gross sales than in the 28 days before.', source: 'Orders', action: 'Look closer' },
+    { kind: 'discounts', title: 'Discounts', pill: 'Up', body: 'Discounts take a bigger share of gross sales than in the 28 days before.', source: 'Orders', action: 'Look closer' },
   ],
 } as const;
 
@@ -51,7 +51,7 @@ export const howAct = {
   question: 'Why are sales down this month?',
   answer: [
     'Net sales are $4,200 lower than in the 28 days before, down 18%. Most of the gap is three products, led by the Alpine Jacket: units fell from 142 to 98 and returns doubled.',
-    'The Linen Shirt in M is out of stock, and sold 31 units in the 28 days before.',
+    'Also worth a look: the Linen Shirt in M is running low. It sold 31 units in the last 28 days and has 7 left, about 6 days of stock at this pace.',
   ],
   source: 'From your Shopify orders, returns and inventory.',
   action: 'See the orders',
