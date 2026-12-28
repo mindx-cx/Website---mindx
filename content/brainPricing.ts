@@ -50,7 +50,7 @@ export const plans: readonly Plan[] = [
     for: 'For stores that check in every day.',
     cta: { label: 'Start with Pro', href: appStoreUrl },
     featured: true,
-    note: 'Install free, then pick Pro in Billing.',
+    note: 'Try it free for 7 days. Pick Pro in Billing.',
     includes: [
       '1,000 answers each month',
       'Everything in Free',
@@ -66,7 +66,7 @@ export const plans: readonly Plan[] = [
     for: 'For busy stores with many questions.',
     cta: { label: 'Start with Max', href: appStoreUrl },
     featured: false,
-    note: 'Install free, then pick Max in Billing.',
+    note: 'Try it free for 7 days. Pick Max in Billing.',
     includes: [
       '5,000 answers each month',
       'Everything in Pro',
@@ -82,7 +82,7 @@ export const plans: readonly Plan[] = [
     for: 'For the busiest stores.',
     cta: { label: 'Start with Ultra', href: appStoreUrl },
     featured: false,
-    note: 'Install free, then pick Ultra in Billing.',
+    note: 'Try it free for 7 days. Pick Ultra in Billing.',
     includes: [
       '10,000 answers each month',
       'Everything in Max',
@@ -100,6 +100,11 @@ export const creditsNote = {
 export const brainPricingFaqTitle = 'Pricing questions';
 
 export const brainPricingFaq = [
+  {
+    id: 'trial',
+    q: 'Is there a free trial?',
+    a: 'Yes. Your first paid plan starts with a 7-day free trial, with up to 250 answers. You approve the plan on Shopify\'s own page, and Shopify charges you when the trial ends unless you cancel before then. Each store can have one trial. The Free plan stays free, with 100 answers a month.',
+  },
   {
     id: 'credits-run-out',
     q: 'What happens when I run out of answers?',

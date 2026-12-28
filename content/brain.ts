@@ -97,7 +97,7 @@ export const howFaq = [
     q: 'How far back does MindX look?',
     a: 'The last 60 days of orders. So it can compare the last 28 days with the 28 before, but not this year with last year.',
   },
-  { id: 'how-cost', q: 'What does it cost?', a: 'MindX Free is $0 with 100 answers a month. Pro is $10 a month for 1,000 answers, Max $50 for 5,000 and Ultra $100 for 10,000.' },
+  { id: 'how-cost', q: 'What does it cost?', a: 'MindX Free is $0 with 100 answers a month. Pro is $10 a month for 1,000 answers, Max $50 for 5,000 and Ultra $100 for 10,000. Your first paid plan starts with a 7-day free trial.' },
 ] as const;
 
 export const howCta = {
