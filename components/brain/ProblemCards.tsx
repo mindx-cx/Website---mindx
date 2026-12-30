@@ -1,4 +1,4 @@
-import { ArrowRight, PackageX, TrendingDown, Truck } from 'lucide-react';
+import { PackageX, TrendingDown, Truck } from 'lucide-react';
 import { Section, SectionHeader } from '@/components/ui/Section';
 import { brainScanDemo } from '@/content/home';
 import { cn } from '@/lib/cn';
@@ -35,10 +35,6 @@ export function ProblemCards({ theme = 'cream' }: { theme?: 'cream' | 'cream2' }
               </div>
               <p className="mt-3 flex-1 text-small text-muted-fg">{finding.evidence}</p>
               <p className={cn('mt-4 text-xs font-semibold', kind.fg)}>{finding.impact}</p>
-              <span className="mt-3 inline-flex items-center gap-1.5 text-small font-semibold text-brand">
-                Investigate
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </span>
             </article>
           );
         })}
