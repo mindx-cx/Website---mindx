@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { BrainHero } from '@/components/brain/BrainHero';
+import { Features } from '@/components/brain/Features';
 import { IntegrationStrip } from '@/components/brain/IntegrationStrip';
 import { KnowsYourStore } from '@/components/brain/KnowsYourStore';
-import { ProblemCards } from '@/components/brain/ProblemCards';
 import { SampleStore } from '@/components/brain/SampleStore';
 import { CTABand } from '@/components/layout/CTABand';
 import { FAQAccordion } from '@/components/sections/FAQAccordion';
@@ -24,6 +24,9 @@ import { brainExplanation, homeCta } from '@/content/home';
  * CHANGED 26 Dec 2026: the question list and the single example answer became one
  * section where a visitor picks a question and sees the answer (SampleStore).
  *
+ * CHANGED 31 Dec 2026: the three illustrated problem cards became Features, real
+ * app screens for what every store has today. The sign-up page keeps the cards.
+ *
  * Layout and design tokens are the prototype's; the words are the ones Rajesh
  * wrote in content/home.ts, which stays the single owner of them. The old
  * worker-led page (Resolve / Convert / Grow, the savings calculator, the
@@ -40,7 +43,7 @@ export default function HomePage() {
         <SectionHeader title={brainExplanation.title} body={brainExplanation.body} />
       </Section>
 
-      <ProblemCards theme="cream2" />
+      <Features theme="cream2" />
 
       <Section theme="cream" reveal>
         <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">
