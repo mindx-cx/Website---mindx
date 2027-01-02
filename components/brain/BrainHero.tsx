@@ -14,7 +14,7 @@ const LEFT = ['top-[6%]', 'top-[30%]', 'top-[55%]', 'top-[79%]'];
 const RIGHT = ['top-[2%]', 'top-[25%]', 'top-[48%]', 'top-[70%]', 'top-[90%]'];
 
 const labelClass =
-  'rounded-pill border border-line bg-white px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-muted-fg shadow-card';
+  'rounded-pill border border-line bg-white px-4 py-2 text-[14px] font-bold tracking-[0.06em] text-heading shadow-card xl:text-[16px]';
 
 export function BrainHero() {
   const left = brainHero.entities.slice(0, LEFT.length);
@@ -23,9 +23,9 @@ export function BrainHero() {
   return (
     <section className="relative overflow-hidden bg-hero-glow pb-16 pt-6 sm:pt-16 md:pb-20 lg:pt-9">
       <div className="container-x relative">
-        {/* lg+ only: below it the gutters are too narrow and the labels would
-            sit on top of the headline. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
+        {/* xl+ only: below it the gutters are too narrow and the labels would
+            sit under the sample answer card. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden xl:block">
           {left.map((entity, i) => (
             <span key={entity} className={`absolute left-0 ${LEFT[i]} ${labelClass}`}>
               {entity}
@@ -90,9 +90,9 @@ export function BrainHero() {
           </div>
         </div>
 
-        {/* Below lg the labels become a plain wrapped row: same information,
+        {/* Below xl the labels become a plain wrapped row: same information,
             no collisions, no absolute positioning to go wrong. */}
-        <ul className="mt-12 flex flex-wrap items-center justify-center gap-2 lg:hidden">
+        <ul className="mt-12 flex flex-wrap items-center justify-center gap-2.5 xl:hidden">
           {brainHero.entities.map((entity) => (
             <li key={entity} className={labelClass}>
               {entity}
