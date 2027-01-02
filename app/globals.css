@@ -133,6 +133,25 @@
   }
 }
 
+/* Labels beside the home page headline drift a few pixels up and down. The
+   reduced-motion rule below stops it for visitors who ask for that. */
+@keyframes mx-float {
+  from {
+    transform: translateY(-4px);
+  }
+  to {
+    transform: translateY(4px);
+  }
+}
+.mx-float {
+  animation: mx-float 3.5s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mx-float {
+    animation: none;
+  }
+}
+
 /* Data flowing along diagram connectors (ArchitectureDiagram). */
 @keyframes mx-flow {
   to {
