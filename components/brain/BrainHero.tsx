@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { BadgePercent, Banknote, Boxes, Package, ShoppingCart, Truck, Undo2, Users, type LucideIcon } from 'lucide-react';
+import { BadgePercent, Banknote, Boxes, Check, Package, ShoppingCart, Truck, Undo2, Users, type LucideIcon } from 'lucide-react';
 import { SampleAnswer } from '@/components/brain/SampleAnswer';
 import { Button } from '@/components/ui/Button';
 import { brainHero } from '@/content/brainHome';
@@ -20,23 +20,36 @@ const ICONS: Record<Entity, LucideIcon> = {
   DISCOUNTS: BadgePercent,
 };
 
-// The labels live in the hero's left and right gutters, level with the headline:
-// the same number a side, all one width, and each side drifts as one piece, so
-// the spacing always stays even.
+// The scan: a soft glow checks the labels one after the other and leaves a tick,
+// or a peach mark on the ones where a problem was found. Every label runs the
+// same CSS loop, started a step later (see .mx-scan in globals.css).
+const FOUND: readonly Entity[] = ['RETURNS', 'INVENTORY'];
+const SCAN_STEP = 0.65; // seconds between two labels
+
+// On wide screens the labels live in the hero's left and right gutters, level
+// with the headline: the same number a side and all one width.
 const PER_SIDE = brainHero.entities.length / 2;
 
-const groupClass = 'mx-float flex flex-col gap-3.5';
-
-function Label({ entity, className = '' }: { entity: Entity; className?: string }) {
+function Label({ entity, className }: { entity: Entity; className: string }) {
   const Icon = ICONS[entity];
+  const found = FOUND.includes(entity);
+  const delay = { animationDelay: `${(brainHero.entities.indexOf(entity) * SCAN_STEP).toFixed(2)}s` };
   return (
     <span
-      className={`inline-flex h-11 items-center gap-2 rounded-pill border border-line bg-white pl-2 pr-4 text-[14px] font-bold tracking-[0.06em] text-heading shadow-card xl:text-[16px] ${className}`}
+      className={`mx-scan ${found ? 'mx-scan-found' : ''} flex h-11 items-center rounded-pill border border-line bg-white pl-3.5 font-bold text-heading shadow-card min-[380px]:pl-2 ${className}`}
+      style={delay}
     >
-      <span className="flex h-7 w-7 items-center justify-center rounded-pill bg-surface text-brand">
+      <span className="hidden h-7 w-7 shrink-0 items-center justify-center rounded-pill bg-surface text-brand min-[380px]:flex">
         <Icon className="h-4 w-4" aria-hidden="true" />
       </span>
       {entity}
+      <span
+        aria-hidden="true"
+        className={`mx-scan-mark ml-auto flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-pill ${found ? 'bg-accent text-heading' : 'bg-brand text-white'}`}
+        style={delay}
+      >
+        {found ? <span className="text-[14px] leading-none tracking-normal">!</span> : <Check className="h-3 w-3" strokeWidth={4} />}
+      </span>
     </span>
   );
 }
@@ -53,12 +66,17 @@ export function BrainHero() {
               sit on the headline. */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
             {[left, right].map((side, i) => (
-              <div key={i} className={`absolute bottom-[300px] translate-y-1/2 ${i === 0 ? 'left-0' : 'right-0'}`}>
-                <div className={groupClass}>
-                  {side.map((entity) => (
-                    <Label key={entity} entity={entity} className="w-[160px] xl:w-[176px]" />
-                  ))}
-                </div>
+              <div
+                key={i}
+                className={`absolute bottom-[300px] flex translate-y-1/2 flex-col gap-3.5 ${i === 0 ? 'left-0' : 'right-0'}`}
+              >
+                {side.map((entity) => (
+                  <Label
+                    key={entity}
+                    entity={entity}
+                    className="w-[176px] gap-2 pr-2.5 text-[14px] tracking-[0.04em] xl:w-[206px] xl:text-[16px] xl:tracking-[0.06em]"
+                  />
+                ))}
               </div>
             ))}
           </div>
@@ -116,12 +134,12 @@ export function BrainHero() {
           </div>
         </div>
 
-        {/* Below lg the labels become a plain wrapped row: same information,
-            no collisions, no absolute positioning to go wrong. */}
-        <ul className="mt-12 flex flex-wrap items-center justify-center gap-2.5 lg:hidden">
+        {/* Below lg the labels become a plain two-column grid (four from sm): same
+            information, no absolute positioning to go wrong. */}
+        <ul className="mx-auto mt-12 grid max-w-[760px] grid-cols-2 gap-2.5 sm:grid-cols-4 lg:hidden">
           {brainHero.entities.map((entity) => (
             <li key={entity}>
-              <Label entity={entity} />
+              <Label entity={entity} className="gap-1.5 pr-2 text-[13px] tracking-[0.02em]" />
             </li>
           ))}
         </ul>

@@ -133,22 +133,48 @@
   }
 }
 
-/* The label groups beside the home page headline drift a few pixels up and down. The
-   reduced-motion rule below stops it for visitors who ask for that. */
-@keyframes mx-float {
-  from {
-    transform: translateY(-4px);
+/* The scan over the home page labels: a glow as each one is checked, then its
+   mark pops in, holds, and fades just before the next pass. With reduced motion
+   the finished state shows, still. */
+@keyframes mx-scan-glow {
+  0%,
+  13%,
+  100% {
+    box-shadow: 0 8px 24px -10px rgb(120 60 170 / 0.3), 0 0 0 0 rgb(var(--scan-rgb) / 0);
+    transform: none;
   }
-  to {
-    transform: translateY(4px);
+  5% {
+    box-shadow: 0 0 0 3px rgb(var(--scan-rgb) / 0.35), 0 0 34px 6px rgb(var(--scan-rgb) / 0.55);
+    transform: scale(1.03);
   }
 }
-.mx-float {
-  animation: mx-float 3.5s ease-in-out infinite alternate;
+@keyframes mx-scan-mark {
+  0%,
+  5% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  8.5%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  95%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
 }
-@media (prefers-reduced-motion: reduce) {
-  .mx-float {
-    animation: none;
+@media (prefers-reduced-motion: no-preference) {
+  .mx-scan {
+    --scan-rgb: 160 80 230;
+    animation: mx-scan-glow 10s ease-in-out infinite backwards;
+  }
+  .mx-scan-found {
+    --scan-rgb: 255 140 90;
+  }
+  .mx-scan-mark {
+    animation: mx-scan-mark 10s ease-in-out infinite backwards;
   }
 }
 
