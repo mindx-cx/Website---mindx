@@ -35,7 +35,7 @@ export default function PricingPage() {
       <section className="bg-cream pb-12 pt-16 md:pb-16 md:pt-20">
         <div className="container-x mx-auto max-w-text text-center">
           <p className="t-eyebrow text-brand">{brainPricingHero.eyebrow}</p>
-          <h1 className="t-h1 mt-3 text-fg">{brainPricingHero.title}</h1>
+          <h1 className="t-h1 mt-3 text-heading">{brainPricingHero.title}</h1>
           <p className="t-body-l mt-5 text-muted-fg">{brainPricingHero.subtitle}</p>
         </div>
       </section>

@@ -86,9 +86,9 @@ PostHog (`NEXT_PUBLIC_POSTHOG_KEY`) loads only after the visitor clicks "Accept 
 
 ## Deviations from the spec (agreed 28–29 Sep 2026)
 
-- **Colors**: the current themindx.ai blue brand replaces the spec's ink, lime and violet. Primary buttons are `#1358D0` with white text (6.3:1 contrast); bright `#1A6FFF` only for large text, icons and glows; mint `#6EE7B7` highlights on dark. Token roles are documented in `tailwind.config.ts`.
+- **Colors** (2 Jan 2027): lilac and peach. The website's values are in `brand/website-theme.css`, on top of the shared `brand/mindx-tokens.css`. Buttons are peach `#FF9A76` with dark plum text; purple `#8B35B8` for links and highlights. Never white text on peach.
 - **Atlassian-style system**: navy-tinted neutrals (text `#0F1A3A`), a worker color family (Brain blue, Resolve teal, Convert orange, Grow purple) shown as `<WorkerTile>`, and separate semantic status colors. Headlines use **Inter Tight**; body stays Inter.
-- **Gradients**: the home hero and closing CTA use the current site's gradients (`bg-hero`, `bg-cta`); inner-page heroes use a deeper navy (`bg-hero-page`) so their buttons stay visible on short heroes.
+- **Gradients**: the home hero and closing band use `bg-hero-glow` and `bg-cta-glow`. `bg-hero`, `bg-cta` and `bg-hero-page` belong to older, unused sections.
 - **Header** is the current site's floating pill nav.
 - **Naming**: keep "MindX · The Ecommerce Brain" (founder decision). The competitor EcomBrain (ecombrain.io) uses a similar name; worth a trademark check before launch.
 - **MindX Convert is live**, not "coming 2027". Its page copy is marked `DRAFT` pending product confirmation.

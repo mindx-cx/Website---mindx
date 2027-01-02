@@ -7,22 +7,16 @@ import { Logo } from './Logo';
 import { MobileMenu } from './MobileMenu';
 
 const navLinkClass =
-  'rounded-sm px-3 py-2 text-[14px] font-medium text-white/80 transition-colors hover:text-white';
+  'rounded-sm px-3 py-2 text-[14px] font-medium text-fg transition-colors hover:text-brand';
 
 /**
- * Prototype v3 nav: 56px tall, flat `chrome`, and deliberately no bottom
- * border -- the bar and the page meet as two blocks of colour, which is what
- * stops the site reading as a header stuck on top of a document.
- *
- * It is not sticky and not a floating pill any more. The product's top bar is
- * the same height and the same colour, so a merchant signing in sees the bar
- * stay put while the page under it changes. That continuity is the whole point
- * of the three-colour system; a pill that floats and shrinks on scroll breaks
- * it the moment the product's fixed bar appears.
+ * 56px tall and white, with a thin line below. It is not sticky. Until 2 Jan
+ * 2027 it was navy, the same as the product's top bar; the product still has
+ * the navy bar until it moves to the lilac and peach colours too.
  */
 export function Header() {
   return (
-    <header className="bg-chrome">
+    <header className="border-b border-line bg-white">
       <div className="mx-auto flex h-14 max-w-container items-center justify-between gap-4 px-4 md:px-6">
         <Logo />
 

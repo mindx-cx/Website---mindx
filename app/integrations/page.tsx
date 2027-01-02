@@ -21,7 +21,7 @@ export const metadata = pageMetadata(seo.integrations);
 function LevelHeader({ level }: { level: Level }) {
   return (
     <div className="max-w-text">
-      <h2 className="t-h2 text-fg">{levels[level].title}</h2>
+      <h2 className="t-h2 text-heading">{levels[level].title}</h2>
       <p className="mt-3 text-[16px] text-muted-fg">{levels[level].body}</p>
     </div>
   );
@@ -57,7 +57,7 @@ export default function IntegrationsPage() {
 
       {/* How to start */}
       <Section theme="cream" className="border-t border-line">
-        <h2 className="t-h2 text-fg">{integrationsStart.title}</h2>
+        <h2 className="t-h2 text-heading">{integrationsStart.title}</h2>
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {integrationsStart.steps.map((step, i) => (
             <li key={step.title} className="rounded-card border border-line bg-white p-6 shadow-card">

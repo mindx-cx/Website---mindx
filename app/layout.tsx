@@ -16,6 +16,8 @@ import { siteUrl } from '@/lib/config';
 // The shared MindX design tokens (colours, fonts, shape). Loaded before the
 // site's own CSS, which reads every colour from them through tailwind.config.
 import '../brand/mindx-tokens.css';
+// The website's own colours (lilac and peach), on top of the shared tokens.
+import '../brand/website-theme.css';
 import './globals.css';
 
 // Geist is the prototype's face. The `geist` package ships the files, so it is
@@ -45,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0C1A3A',
+  themeColor: '#FFFFFF',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -59,7 +61,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <a
           href="#main"
-          className="sr-only z-[70] rounded-btn bg-blue-600 px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-[70] rounded-btn bg-brand px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Skip to content
         </a>

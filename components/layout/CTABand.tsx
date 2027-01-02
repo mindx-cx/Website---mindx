@@ -13,8 +13,8 @@ type CTABandProps = {
 };
 
 /**
- * Closing CTA at the bottom of every page except legal (A6). Uses the current
- * site's reverse gradient (light blue into navy) so it flows into the footer.
+ * Closing CTA at the bottom of every page except legal (A6). A peach
+ * glow that fades into the lilac footer.
  */
 export function CTABand({
   heading = ctaBand.heading,
@@ -25,14 +25,14 @@ export function CTABand({
   return (
     <Section theme="chrome" className="md:py-[120px]">
       <div className="mx-auto max-w-text text-center">
-        <h2 className="t-h2">{heading}</h2>
-        {body && <p className="t-body-l mt-4 text-white/70">{body}</p>}
+        <h2 className="t-h2 text-heading">{heading}</h2>
+        {body && <p className="t-body-l mt-4 text-muted-fg">{body}</p>}
         <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <Button href={primaryCta.href} variant="brand" arrow={false}>
             {primaryCta.label}
           </Button>
           {secondaryCta && (
-            <Button href={secondaryCta.href} variant="secondary">
+            <Button href={secondaryCta.href} variant="secondary" tone="light" className="h-12 rounded-ctl border-transparent bg-white text-[15px]">
               {secondaryCta.label}
             </Button>
           )}

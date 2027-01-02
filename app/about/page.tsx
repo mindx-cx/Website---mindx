@@ -24,8 +24,8 @@ export default function AboutPage() {
       <Section theme="cream" className="pt-14 md:pt-20">
         <div className="mx-auto max-w-[780px]">
           <p className="t-eyebrow text-center text-muted-fg">{about.eyebrow}</p>
-          <h1 className="t-h1 mt-3 text-center text-fg">
-            {about.titleLead} <span className="text-brand">{about.titleBrand}</span>
+          <h1 className="t-h1 mt-3 text-center text-heading">
+            {about.titleLead} <span className="text-highlight">{about.titleBrand}</span>
           </h1>
 
           {/* The letter: one white card, written in "we", signed by the founder. */}
@@ -77,7 +77,7 @@ export default function AboutPage() {
 
       <Section theme="cream" className="pt-0 md:pt-0">
         <div className="mx-auto max-w-[780px]">
-          <h2 className="t-h2 text-fg">{about.founderTitle}</h2>
+          <h2 className="t-h2 text-heading">{about.founderTitle}</h2>
           <div className="mt-8 flex flex-col gap-4 rounded-card border border-line bg-white p-6 shadow-card">
             <div className="flex items-center gap-4">
               <Image
@@ -109,7 +109,7 @@ export default function AboutPage() {
 
       <Section theme="cream" className="pt-0 md:pt-0">
         <div className="mx-auto max-w-[780px]">
-          <h2 className="t-h2 text-fg">{about.beliefsTitle}</h2>
+          <h2 className="t-h2 text-heading">{about.beliefsTitle}</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {about.beliefs.map((belief, i) => {
               const Icon = beliefIcons[i];
