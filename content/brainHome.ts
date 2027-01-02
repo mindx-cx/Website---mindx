@@ -11,12 +11,13 @@ export const brainHero = {
   // prototype's hero adds: the entity ring.
   /**
    * What the Brain reads, framing the MX mark: "all of this, in one place".
+   * CHANGED 2 Jan 2027: no "Shopify" label. The headline already says it, and
+   * eight labels sit four a side.
    * CHANGED 3 Oct 2026: Shopify and the parts of a store it reads, in place of
    * tool names (Klaviyo, AfterShip, Stripe, Meta Ads) the Brain cannot read
    * yet, per the audit of the AWS product.
    */
   entities: [
-    'SHOPIFY',
     'ORDERS',
     'CUSTOMERS',
     'PRODUCTS',

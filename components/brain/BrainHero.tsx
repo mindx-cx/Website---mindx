@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { BadgePercent, Banknote, Boxes, Package, ShoppingBag, ShoppingCart, Truck, Undo2, Users, type LucideIcon } from 'lucide-react';
+import { BadgePercent, Banknote, Boxes, Package, ShoppingCart, Truck, Undo2, Users, type LucideIcon } from 'lucide-react';
 import { SampleAnswer } from '@/components/brain/SampleAnswer';
 import { Button } from '@/components/ui/Button';
 import { brainHero } from '@/content/brainHome';
@@ -10,7 +10,6 @@ import { ctas } from '@/content/site';
 type Entity = (typeof brainHero.entities)[number];
 
 const ICONS: Record<Entity, LucideIcon> = {
-  SHOPIFY: ShoppingBag,
   ORDERS: ShoppingCart,
   CUSTOMERS: Users,
   PRODUCTS: Package,
@@ -21,24 +20,18 @@ const ICONS: Record<Entity, LucideIcon> = {
   DISCOUNTS: BadgePercent,
 };
 
-// The labels live in the hero's left and right gutters, one tight group a side,
-// level with the headline. On wide screens a soft line runs from each label into
-// the sample answer card: the store's data flowing into MindX. Everything is
-// measured up from the card's top edge, so the lines always meet it.
-const LEFT_COUNT = 4;
-const LABEL_STEP = 66; // label height (44) + gap (22)
-const LINES_HEIGHT = 600;
-const GROUP_CENTRE = 300; // both from the card's top edge
-const CARD_HALF = 430; // half of the card's max width
+// The labels live in the hero's left and right gutters, level with the headline:
+// the same number a side, all one width, and each side drifts as one piece, so
+// the spacing always stays even.
+const PER_SIDE = brainHero.entities.length / 2;
 
-const groupClass = 'absolute bottom-[300px] flex translate-y-1/2 flex-col gap-[22px]';
+const groupClass = 'mx-float flex flex-col gap-3.5';
 
-function Label({ entity, className = '', delay }: { entity: Entity; className?: string; delay?: number }) {
+function Label({ entity, className = '' }: { entity: Entity; className?: string }) {
   const Icon = ICONS[entity];
   return (
     <span
       className={`inline-flex h-11 items-center gap-2 rounded-pill border border-line bg-white pl-2 pr-4 text-[14px] font-bold tracking-[0.06em] text-heading shadow-card xl:text-[16px] ${className}`}
-      style={delay === undefined ? undefined : { animationDelay: `${delay}s` }}
     >
       <span className="flex h-7 w-7 items-center justify-center rounded-pill bg-surface text-brand">
         <Icon className="h-4 w-4" aria-hidden="true" />
@@ -48,46 +41,9 @@ function Label({ entity, className = '', delay }: { entity: Entity; className?: 
   );
 }
 
-/** One line per label: out from behind it, round a soft corner, down to the card. */
-function Lines({ count, mirrored = false }: { count: number; mirrored?: boolean }) {
-  const corner = 40;
-  const first = GROUP_CENTRE - ((count - 1) * LABEL_STEP) / 2;
-  const gradient = mirrored ? 'hero-lines-right' : 'hero-lines-left';
-  return (
-    <svg
-      width={CARD_HALF}
-      height={LINES_HEIGHT}
-      className={`absolute bottom-0 hidden overflow-visible xl:block ${mirrored ? 'left-1/2 -scale-x-100' : 'right-1/2'}`}
-      fill="none"
-    >
-      <defs>
-        <linearGradient id={gradient} gradientUnits="userSpaceOnUse" x1="0" y1={first} x2="0" y2={LINES_HEIGHT}>
-          <stop offset="0" stopColor="rgb(var(--brand-rgb))" stopOpacity="0.25" />
-          <stop offset="1" stopColor="rgb(var(--brand-rgb))" stopOpacity="0.55" />
-        </linearGradient>
-      </defs>
-      {Array.from({ length: count }, (_, i) => {
-        const y = first + i * LABEL_STEP;
-        // The top label takes the lane nearest the headline, so no two lines cross.
-        const x = 122 - i * (count > 4 ? 19 : 22);
-        return (
-          <g key={i}>
-            <path
-              d={`M -40 ${y} H ${x - corner} Q ${x} ${y} ${x} ${y + corner} V ${LINES_HEIGHT}`}
-              stroke={`url(#${gradient})`}
-              strokeWidth="1.5"
-            />
-            <circle cx={x} cy={LINES_HEIGHT} r="3.5" className="fill-accent" />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
 export function BrainHero() {
-  const left = brainHero.entities.slice(0, LEFT_COUNT);
-  const right = brainHero.entities.slice(LEFT_COUNT);
+  const left = brainHero.entities.slice(0, PER_SIDE);
+  const right = brainHero.entities.slice(PER_SIDE);
 
   return (
     <section className="relative overflow-hidden bg-hero-glow pb-16 pt-6 sm:pt-16 md:pb-20 lg:pt-9">
@@ -96,18 +52,15 @@ export function BrainHero() {
           {/* lg+ only: below it the gutters are too narrow and the labels would
               sit on the headline. */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
-            <Lines count={left.length} />
-            <Lines count={right.length} mirrored />
-            <div className={`left-0 items-start ${groupClass}`}>
-              {left.map((entity, i) => (
-                <Label key={entity} entity={entity} className="mx-float" delay={i * -1.3} />
-              ))}
-            </div>
-            <div className={`right-0 items-end ${groupClass}`}>
-              {right.map((entity, i) => (
-                <Label key={entity} entity={entity} className="mx-float" delay={i * -1.7 - 0.8} />
-              ))}
-            </div>
+            {[left, right].map((side, i) => (
+              <div key={i} className={`absolute bottom-[300px] translate-y-1/2 ${i === 0 ? 'left-0' : 'right-0'}`}>
+                <div className={groupClass}>
+                  {side.map((entity) => (
+                    <Label key={entity} entity={entity} className="w-[160px] xl:w-[176px]" />
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
 
           <div className="relative mx-auto max-w-[760px] text-center">

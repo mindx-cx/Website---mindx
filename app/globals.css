@@ -133,7 +133,7 @@
   }
 }
 
-/* Labels beside the home page headline drift a few pixels up and down. The
+/* The label groups beside the home page headline drift a few pixels up and down. The
    reduced-motion rule below stops it for visitors who ask for that. */
 @keyframes mx-float {
   from {
