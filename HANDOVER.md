@@ -31,7 +31,8 @@ Before pushing, run `npm run lint`, `npm run typecheck`, `npm test` and `npm run
 | Launch date and waitlist copy | `content/waitlist.ts` |
 | Prices and plans | `content/pricing.ts` |
 | Integration list and statuses | `content/integrations.ts` |
-| Colors, fonts, spacing (design tokens) | `tailwind.config.ts` |
+| Website colors | `brand/website-theme.css` |
+| Fonts, spacing (design tokens) | `tailwind.config.ts` |
 | HubSpot form IDs and field mapping | `lib/server/hubspotForms.ts` |
 | Page titles and descriptions (SEO) | `content/seo.ts` |
 
@@ -40,7 +41,7 @@ Copy that differs from the spec is marked `CHANGED`, `ADDED` or `DRAFT` in `cont
 ## Decisions already made (don't re-open without Rajesh)
 
 - **Brand:** logo is the MX icon + "MindX AI". Footer: "© 2026 MindX AI. All rights reserved." No Shopify trademark line.
-- **Colors:** current themindx.ai blue brand (not the spec's lime/violet), Atlassian-style system, worker colors: Brain blue, Resolve teal, Convert orange, Grow purple.
+- **Colors:** lilac and peach since 2 Jan 2027 (not the spec's lime/violet), Atlassian-style system, worker colors: Brain blue, Resolve teal, Convert orange, Grow purple.
 - **Workers:** Resolve and **Convert are live**; Grow is "coming later" (waitlist).
 - **Pages removed:** Careers. About has no team section and no company facts.
 - **Waitlist form:** step 1 = work email + store URL (required); step 2 = name, orders, helpdesk, demo (optional). "Book a demo" also goes to the waitlist (`/waitlist?intent=demo`).

@@ -44,7 +44,7 @@ export default function HomePage() {
 
       <Section theme="cream" reveal>
         <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">
-          <h2 className="t-h2 max-w-text text-fg">{howTeaser.title}</h2>
+          <h2 className="t-h2 max-w-text text-heading">{howTeaser.title}</h2>
           <Link href={howTeaser.link.href} className="text-[15px] font-medium text-brand hover:underline">
             {howTeaser.link.label} →
           </Link>
@@ -52,7 +52,7 @@ export default function HomePage() {
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {howTeaser.steps.map((step) => (
             <li key={step.title} className="rounded-card border border-line bg-white p-6 shadow-card">
-              <p className="font-display text-[22px] text-fg">{step.title}</p>
+              <p className="font-display text-[22px] text-heading">{step.title}</p>
               <p className="mt-2 text-[15px] text-muted-fg">{step.body}</p>
             </li>
           ))}

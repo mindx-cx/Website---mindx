@@ -18,8 +18,8 @@
   }
 
   ::selection {
-    background: theme('colors.mint.400');
-    color: theme('colors.navy.950');
+    background: theme('colors.accent.DEFAULT');
+    color: theme('colors.fg');
   }
 
   /* Announcement bar dismissal is applied before paint to avoid a layout jump. */
@@ -103,7 +103,7 @@
     @apply max-w-[72ch] scroll-mt-28 border-t border-line py-8 first-of-type:border-t-0 first-of-type:pt-0;
   }
   .legal h2 {
-    @apply mb-4 font-display text-[26px] font-normal leading-tight text-fg;
+    @apply mb-4 font-display text-[26px] font-normal leading-tight text-heading;
   }
   .legal h3 {
     @apply mb-2 mt-6 text-[16px] font-semibold text-fg;

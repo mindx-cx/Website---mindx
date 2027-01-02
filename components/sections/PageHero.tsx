@@ -5,7 +5,7 @@ type Cta = { label: string; href: string };
 
 type PageHeroProps = {
   eyebrow: string;
-  /** Headline. Wrap the phrase to highlight in <span className="text-brand">. */
+  /** Headline. Wrap the phrase to highlight in <span className="text-highlight">. */
   title: ReactNode;
   subtitle?: ReactNode;
   primaryCta?: Cta;
@@ -15,7 +15,7 @@ type PageHeroProps = {
 
 /**
  * Light inner-page hero in the prototype's style, matching Home: cream ground,
- * centred serif headline, one blue button and a quiet text link. Replaces the
+ * centred serif headline, one peach button and a quiet text link. Replaces the
  * old dark-navy Hero on the pages moved to the new look.
  */
 export function PageHero({ eyebrow, title, subtitle, primaryCta, secondaryCta, trustLine }: PageHeroProps) {
@@ -24,7 +24,7 @@ export function PageHero({ eyebrow, title, subtitle, primaryCta, secondaryCta, t
       <div className="container-x">
         <div className="mx-auto flex max-w-[780px] flex-col items-center text-center">
           <p className="t-eyebrow text-muted-fg">{eyebrow}</p>
-          <h1 className="t-h1 mt-3">{title}</h1>
+          <h1 className="t-h1 mt-3 text-heading">{title}</h1>
           {subtitle && <p className="t-body-l mt-5 max-w-[620px] text-muted-fg">{subtitle}</p>}
           {(primaryCta || secondaryCta) && (
             <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row">

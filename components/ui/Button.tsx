@@ -43,12 +43,11 @@ function variantClasses(variant: Variant, tone: Tone): string {
     // (15px/700, 14x28) than the nav button (14px/500, 8x16). The size gap is
     // what makes one read as the page's action and the other as chrome.
     case 'brand':
-      return 'rounded-ctl bg-brand px-7 py-3.5 text-[15px] font-bold leading-5 text-white hover:bg-brand-dark';
+      return 'rounded-ctl bg-accent px-7 py-3.5 text-[15px] font-bold leading-5 text-fg hover:bg-accent-dark';
     case 'nav':
-      return 'rounded-ctl bg-brand px-4 py-2 text-[14px] font-medium leading-5 text-white hover:bg-brand-dark';
+      return 'rounded-ctl bg-accent px-4 py-2 text-[14px] font-medium leading-5 text-fg hover:bg-accent-dark';
     case 'primary':
-      // #1358D0 with white text passes AA (6.3:1). Hover: 6% darker (A5).
-      return 'h-12 rounded-btn bg-blue-600 px-5 text-white hover:brightness-[.94]';
+      return 'h-12 rounded-btn bg-accent px-5 text-fg hover:bg-accent-dark';
     case 'inverse':
       return 'h-12 rounded-btn bg-white px-5 text-navy-950 hover:brightness-[.94]';
     case 'secondary':
@@ -56,10 +55,10 @@ function variantClasses(variant: Variant, tone: Tone): string {
         'h-12 rounded-btn border-[1.5px] bg-transparent px-5',
         tone === 'dark'
           ? 'border-white text-white hover:bg-white/[.06]'
-          : 'border-ink-950 text-ink-950 hover:bg-navy-950/[.06]',
+          : 'border-ink-950 text-ink-950 hover:bg-fg/[.06]',
       );
     case 'ghost':
-      return cn('rounded-sm hover:brightness-[.94]', tone === 'dark' ? 'text-mint-400' : 'text-blue-600');
+      return cn('rounded-sm hover:brightness-[.94]', tone === 'dark' ? 'text-mint-400' : 'text-brand');
   }
 }
 

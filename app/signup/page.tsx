@@ -18,8 +18,8 @@ export default function SignupPage() {
         <div className="grid items-start gap-12 lg:grid-cols-2">
           <div>
             <p className="t-eyebrow text-muted-fg">{copy.eyebrow}</p>
-            <h1 className="t-h1 mt-3 text-fg">
-              {copy.lead} <span className="text-brand">{copy.brand}</span>
+            <h1 className="t-h1 mt-3 text-heading">
+              {copy.lead} <span className="text-highlight">{copy.brand}</span>
             </h1>
             <p className="t-body-l mt-5 max-w-[540px] text-muted-fg">{copy.body}</p>
             <Button href={ctas.install.href} variant="brand" arrow={false} className="mt-8 w-full sm:w-auto">

@@ -13,7 +13,7 @@ export default function NotFound() {
       <div className="container-x">
         <div className="mx-auto flex max-w-[640px] flex-col items-center text-center">
           <p className="t-eyebrow text-muted-fg">Page not found</p>
-          <h1 className="t-h1 mt-3">{messages.notFound}</h1>
+          <h1 className="t-h1 mt-3 text-heading">{messages.notFound}</h1>
           <p className="t-body-l mt-5 text-muted-fg">It may have moved. Try the home page.</p>
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
             <Button href="/" variant="brand" arrow={false}>

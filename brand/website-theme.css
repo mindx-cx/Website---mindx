@@ -1,0 +1,54 @@
+/*
+ * Website colours: lilac and peach (2 Jan 2027).
+ *
+ * Loaded after mindx-tokens.css and overrides only the colours that differ on
+ * the website. It is a separate file on purpose: the product's "Design tokens"
+ * check compares its copy of mindx-tokens.css with the master in this repo, so
+ * editing the master would fail the product's check. When the product moves to
+ * the same colours, move these values into the master and delete this file.
+ *
+ * To go back to the blue website colours, see the pull request that added this
+ * file: the nav, menu, footer and closing band also changed from dark to light.
+ */
+:root {
+  --chrome: #F3E4FF;          /* lilac: footer, end of the closing band */
+  --chrome-rgb: 243 228 255;
+  --brand: #8B35B8;           /* plum-purple: links, highlighted words, icons. White on it: 6.4:1 */
+  --brand-rgb: 139 53 184;
+  --brand-dark: #6F2596;
+  --brand-dark-rgb: 111 37 150;
+  --cream: #FFFBFD;           /* page background */
+  --cream-rgb: 255 251 253;
+  --cream-2: #F9F0FF;         /* alternate bands */
+  --cream-2-rgb: 249 240 255;
+  --fg: #2E1538;              /* text: deep plum */
+  --fg-rgb: 46 21 56;
+  --line: #EEDCF7;
+  --line-rgb: 238 220 247;
+  --surface: #F4E6FD;
+  --surface-rgb: 244 230 253;
+  --muted-bg: #E9D0F8;
+  --muted-bg-rgb: 233 208 248;
+  --signal-product: #8B35B8;
+  --signal-product-rgb: 139 53 184;
+
+  /* Website only. Buttons are peach with dark text (7.9:1); white on peach is
+     too faint to read, so never pair them. */
+  --accent: #FF9A76;
+  --accent-rgb: 255 154 118;
+  --accent-dark: #FF8459;     /* hover */
+  --accent-dark-rgb: 255 132 89;
+
+  /* Website only. Headlines are a strong lilac; body text stays deep plum. */
+  --heading: #7528A0;
+  --heading-rgb: 117 40 160;
+  --highlight: #A030D6;       /* highlighted words; large text only (3:1 on the hero glow) */
+  --highlight-rgb: 160 48 214;
+
+  --hero-glow:
+    radial-gradient(60% 55% at 12% 8%, #FFD0B8 0%, transparent 70%),
+    radial-gradient(55% 60% at 90% 12%, #FFC9DE 0%, transparent 70%),
+    radial-gradient(70% 60% at 50% 45%, #DDBBFF 0%, transparent 75%),
+    linear-gradient(180deg, #F6E6FF 0%, #FFFBFD 100%);
+  --cta-glow: linear-gradient(180deg, #F9F0FF 0%, #FFD3C2 45%, #F3E4FF 100%);
+}

@@ -27,18 +27,21 @@ const config: Config = {
       // AND the product sidebar -- so signing in feels like staying put rather
       // than arriving somewhere else. Values converted from youspot.com's
       // lab() originals, orange rotated to blue.
-      chrome: 'rgb(var(--chrome-rgb) / <alpha-value>)', // nav, product top bar, CTA band, footer
+      chrome: 'rgb(var(--chrome-rgb) / <alpha-value>)', // footer
       cream: 'rgb(var(--cream-rgb) / <alpha-value>)', // page background, product main area
       'cream-2': 'rgb(var(--cream-2-rgb) / <alpha-value>)', // a shade under cream: alternate bands, product sidebar
       brand: { DEFAULT: 'rgb(var(--brand-rgb) / <alpha-value>)', dark: 'rgb(var(--brand-dark-rgb) / <alpha-value>)' }, // CTAs, active states
+      accent: { DEFAULT: 'rgb(var(--accent-rgb) / <alpha-value>)', dark: 'rgb(var(--accent-dark-rgb) / <alpha-value>)' }, // buttons, always with `fg` text
+      heading: 'rgb(var(--heading-rgb) / <alpha-value>)', // headlines
+      highlight: 'rgb(var(--highlight-rgb) / <alpha-value>)', // highlighted words in headlines; large text only
       line: 'rgb(var(--line-rgb) / <alpha-value>)', // borders and dividers
       fg: 'rgb(var(--fg-rgb) / <alpha-value>)', // body text
       surface: 'rgb(var(--surface-rgb) / <alpha-value>)', // avatar tiles, chips, inset fills
       'muted-bg': 'rgb(var(--muted-bg-rgb) / <alpha-value>)', // muted fills on cream
       // Darker than the shared tokens (#6B7A94, #9AAABF), which are too light for
       // small text on the page backgrounds (WCAG AA asks for 4.5:1).
-      'muted-fg': 'rgb(83 97 122 / <alpha-value>)', // secondary text
-      'subtle-fg': 'rgb(91 105 130 / <alpha-value>)', // tertiary text, placeholder
+      'muted-fg': 'rgb(66 42 78 / <alpha-value>)', // secondary text
+      'subtle-fg': 'rgb(101 82 112 / <alpha-value>)', // tertiary text, placeholder
       // Meaning, not decoration: one colour per kind of problem, so a merchant
       // learns the colour once and reads the card without reading the label.
       signal: {
@@ -47,10 +50,10 @@ const config: Config = {
         product: 'rgb(var(--signal-product-rgb) / <alpha-value>)',
         live: 'rgb(var(--signal-live-rgb) / <alpha-value>)',
       },
-      // Text on light backgrounds: navy-tinted, not black (Atlassian-style).
+      // Text on light backgrounds: plum-tinted, not black.
       ink: {
-        950: '#0F1A3A', // text
-        700: '#44546F', // subtle text
+        950: '#2E1538', // text
+        700: '#422A4E', // subtle text
       },
       // Dark backgrounds (spec "ink" role).
       navy: {
@@ -144,6 +147,9 @@ const config: Config = {
         section: '112px',
       },
       backgroundImage: {
+        // Live site: home hero and closing band (values in brand/website-theme.css).
+        'hero-glow': 'var(--hero-glow)',
+        'cta-glow': 'var(--cta-glow)',
         // Signature gradients from the current site: hero fades navy to light
         // blue; the closing CTA runs the reverse into the navy footer. White
         // text must sit in the dark part: above ~85% of the hero, below ~30%

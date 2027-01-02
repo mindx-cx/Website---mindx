@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { ChevronDown, MessageCircleQuestion } from 'lucide-react';
+import { SampleAnswer } from '@/components/brain/SampleAnswer';
 import { Button } from '@/components/ui/Button';
 import { Section, SectionHeader } from '@/components/ui/Section';
 import { sampleQuestions, sampleStore as copy } from '@/content/sampleStore';
@@ -38,7 +39,7 @@ export function SampleStore({ theme = 'cream' }: { theme?: 'cream' | 'cream2' } 
           <SectionHeader
             title={
               <>
-                {copy.titleLead} <span className="block text-brand">{copy.titleBrand}</span>
+                {copy.titleLead} <span className="block text-highlight">{copy.titleBrand}</span>
               </>
             }
             body={copy.body}
@@ -68,36 +69,7 @@ export function SampleStore({ theme = 'cream' }: { theme?: 'cream' | 'cream2' } 
 
         <div className="min-w-0">
           <div ref={answer} id="sample-answer" className="scroll-mt-20 rounded-card border border-line bg-white p-5 shadow-card md:p-6">
-            <p className="text-xs font-semibold text-muted-fg">{copy.storeName}</p>
-            <p className="ml-auto mt-3 w-fit max-w-[85%] rounded-[18px] rounded-br-[4px] bg-brand px-4 py-2.5 font-medium text-white">
-              {active.question}
-            </p>
-            <div aria-live="polite">
-              <p className="mt-5 text-[17px] font-semibold text-fg">{active.answer}</p>
-              <p className="mt-2 text-[15px] text-muted-fg">{active.detail}</p>
-            </div>
-
-            <p className="mt-6 text-small font-semibold text-fg">{active.tableTitle}</p>
-            <ul className="mt-3 space-y-2.5">
-              {active.rows.map((row) => (
-                <li
-                  key={row.label}
-                  className="grid grid-cols-[minmax(0,120px)_minmax(0,1fr)_60px] items-center gap-3 text-small"
-                >
-                  <span className="text-fg">{row.label}</span>
-                  <span className="h-2 overflow-hidden rounded-pill bg-surface" aria-hidden="true">
-                    <span
-                      className={cn(
-                        'block h-full rounded-pill transition-[width] duration-500 ease-out',
-                        row.tone === 'down' ? 'bg-signal-revenue' : 'bg-brand',
-                      )}
-                      style={{ width: `${Math.round(row.share * 100)}%` }}
-                    />
-                  </span>
-                  <span className="text-right font-semibold tabular-nums text-fg">{row.value}</span>
-                </li>
-              ))}
-            </ul>
+            <SampleAnswer item={active} />
 
             <details className="group mt-6 border-t border-line pt-4">
               <summary className="flex cursor-pointer list-none items-center gap-1.5 text-small font-semibold text-brand [&::-webkit-details-marker]:hidden">

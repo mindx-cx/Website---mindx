@@ -26,7 +26,7 @@ export function LegalPage({ page, path: routePath }: { page: LegalPageKey; path:
       <section className="bg-cream pb-10 pt-14 md:pb-12 md:pt-20">
         <div className="container-x max-w-6xl">
           <p className="t-eyebrow text-muted-fg">{legalCopy.eyebrow}</p>
-          <h1 className="t-h1 mt-3 text-fg">{meta.title}</h1>
+          <h1 className="t-h1 mt-3 text-heading">{meta.title}</h1>
           {meta.updated && (
             <p className="mt-3 text-small text-muted-fg">
               {legalCopy.updatedLabel}: {meta.updated}

@@ -28,7 +28,7 @@ const KIND = {
 function SplitText({ title, body }: { title: string; body: readonly string[] }) {
   return (
     <div className="max-w-[520px]">
-      <h2 className="t-h2 text-fg">{title}</h2>
+      <h2 className="t-h2 text-heading">{title}</h2>
       {body.map((p) => (
         <p key={p} className="mt-4 text-[17px] leading-relaxed text-fg">
           {p}
@@ -52,7 +52,7 @@ export default function HowItWorksPage() {
         eyebrow={howHero.eyebrow}
         title={
           <>
-            {howHero.titleLead} <span className="text-brand">{howHero.titleBrand}</span>
+            {howHero.titleLead} <span className="text-highlight">{howHero.titleBrand}</span>
           </>
         }
         subtitle={howHero.subtitle}
@@ -106,7 +106,7 @@ export default function HowItWorksPage() {
                         {row.source}
                       </p>
                     </div>
-                    <span className="hidden whitespace-nowrap rounded-ctl bg-chrome px-3 py-2 text-[13px] font-medium text-white sm:inline-block">
+                    <span className="hidden whitespace-nowrap rounded-ctl bg-brand px-3 py-2 text-[13px] font-medium text-white sm:inline-block">
                       {row.action}
                     </span>
                   </li>
@@ -148,7 +148,7 @@ export default function HowItWorksPage() {
       {/* What it keeps an eye on */}
       <Section theme="cream">
         <div className="max-w-text">
-          <h2 className="t-h2 text-fg">{howWatch.title}</h2>
+          <h2 className="t-h2 text-heading">{howWatch.title}</h2>
           <p className="mt-3 text-[16px] text-muted-fg">{howWatch.body}</p>
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -176,7 +176,7 @@ export default function HowItWorksPage() {
 
       {/* What you can count on */}
       <Section theme="cream2" className="border-t border-line">
-        <h2 className="t-h2 text-fg">{howTrust.title}</h2>
+        <h2 className="t-h2 text-heading">{howTrust.title}</h2>
         <dl className="mt-8 border-t border-line">
           {howTrust.items.map((item) => (
             <div key={item.title} className="grid gap-2 border-b border-line py-5 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:gap-8">
@@ -193,7 +193,7 @@ export default function HowItWorksPage() {
       {/* FAQ */}
       <Section theme="cream">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-          <h2 className="t-h2 text-fg">{howFaqTitle}</h2>
+          <h2 className="t-h2 text-heading">{howFaqTitle}</h2>
           <FAQAccordion items={howFaq} />
         </div>
       </Section>

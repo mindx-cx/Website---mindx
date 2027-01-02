@@ -17,11 +17,10 @@ type SectionProps = {
 };
 
 const themes: Record<SectionTheme, string> = {
-  // Prototype v3 surfaces. `cream` is the same colour as the product's
-  // sidebar and `chrome` the same as its top bar, on purpose.
+  // `chrome` is the closing band: a peach glow that runs into the lilac footer.
   cream: 'bg-cream text-fg',
   cream2: 'bg-cream-2 text-fg',
-  chrome: 'bg-chrome text-white',
+  chrome: 'bg-cta-glow text-fg',
   dark: 'bg-navy-950 text-white',
   light: 'bg-white text-ink-950',
   gray: 'bg-gray-50 text-ink-950',
@@ -70,8 +69,8 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <div className={cn('max-w-text', align === 'center' && 'mx-auto text-center', className)}>
-      {eyebrow && <p className={cn('t-eyebrow mb-3', onDark ? 'text-mint-400' : 'text-blue-600')}>{eyebrow}</p>}
-      <Heading className={Heading === 'h1' ? 't-h1' : 't-h2'}>{title}</Heading>
+      {eyebrow && <p className={cn('t-eyebrow mb-3', onDark ? 'text-mint-400' : 'text-brand')}>{eyebrow}</p>}
+      <Heading className={cn(Heading === 'h1' ? 't-h1' : 't-h2', !onDark && 'text-heading')}>{title}</Heading>
       {body && <p className={cn('mt-4', onDark ? 'text-gray-300' : 'text-muted-fg')}>{body}</p>}
     </div>
   );

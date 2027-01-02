@@ -118,7 +118,7 @@ function RequestForm({
 
   return (
     <section id="request-integration" aria-labelledby={`${id}-title`} className="mt-16 scroll-mt-28 rounded-card border border-line bg-white p-6 shadow-card md:p-8">
-      <h2 id={`${id}-title`} className="t-h2 text-fg">
+      <h2 id={`${id}-title`} className="t-h2 text-heading">
         {req.title}
       </h2>
       <p className="mt-2 max-w-text text-muted-fg">{req.body}</p>
