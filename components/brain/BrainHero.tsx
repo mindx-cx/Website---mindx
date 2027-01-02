@@ -6,36 +6,39 @@ import { hero } from '@/content/home';
 import { sampleQuestions } from '@/content/sampleStore';
 import { ctas } from '@/content/site';
 
-// The labels live in the hero's left and right gutters, vertically spread, so
-// they frame the headline instead of queueing up underneath it. Positioning
-// them on a ring below the text pushed the whole picture off the first screen,
-// which defeats the point of having it.
-const LEFT = ['top-[6%]', 'top-[30%]', 'top-[55%]', 'top-[79%]'];
-const RIGHT = ['top-[2%]', 'top-[25%]', 'top-[48%]', 'top-[70%]', 'top-[90%]'];
+// The labels live in the hero's left and right gutters, one tight group a side,
+// level with the headline, so each side reads as a set and all of them are on
+// the first screen.
+const LEFT_COUNT = 4;
+const groupClass = 'absolute top-[300px] flex -translate-y-1/2 flex-col gap-5';
 
 const labelClass =
   'rounded-pill border border-line bg-white px-4 py-2 text-[14px] font-bold tracking-[0.06em] text-heading shadow-card xl:text-[16px]';
 
 export function BrainHero() {
-  const left = brainHero.entities.slice(0, LEFT.length);
-  const right = brainHero.entities.slice(LEFT.length);
+  const left = brainHero.entities.slice(0, LEFT_COUNT);
+  const right = brainHero.entities.slice(LEFT_COUNT);
 
   return (
     <section className="relative overflow-hidden bg-hero-glow pb-16 pt-6 sm:pt-16 md:pb-20 lg:pt-9">
       <div className="container-x relative">
-        {/* xl+ only: below it the gutters are too narrow and the labels would
-            sit under the sample answer card. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden xl:block">
-          {left.map((entity, i) => (
-            <span key={entity} className={`absolute left-0 ${LEFT[i]} ${labelClass}`}>
-              {entity}
-            </span>
-          ))}
-          {right.map((entity, i) => (
-            <span key={entity} className={`absolute right-0 ${RIGHT[i]} ${labelClass}`}>
-              {entity}
-            </span>
-          ))}
+        {/* lg+ only: below it the gutters are too narrow and the labels would
+            sit on the headline. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
+          <div className={`left-6 items-start ${groupClass}`}>
+            {left.map((entity) => (
+              <span key={entity} className={labelClass}>
+                {entity}
+              </span>
+            ))}
+          </div>
+          <div className={`right-6 items-end ${groupClass}`}>
+            {right.map((entity) => (
+              <span key={entity} className={labelClass}>
+                {entity}
+              </span>
+            ))}
+          </div>
         </div>
 
         <div className="relative mx-auto max-w-[760px] text-center">
@@ -90,9 +93,9 @@ export function BrainHero() {
           </div>
         </div>
 
-        {/* Below xl the labels become a plain wrapped row: same information,
+        {/* Below lg the labels become a plain wrapped row: same information,
             no collisions, no absolute positioning to go wrong. */}
-        <ul className="mt-12 flex flex-wrap items-center justify-center gap-2.5 xl:hidden">
+        <ul className="mt-12 flex flex-wrap items-center justify-center gap-2.5 lg:hidden">
           {brainHero.entities.map((entity) => (
             <li key={entity} className={labelClass}>
               {entity}
